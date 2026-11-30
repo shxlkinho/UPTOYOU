@@ -318,7 +318,7 @@
         .item-scuola:hover { background: #1a1a1a; border-left: 4px solid #ff00ff; }
         .item-scuola strong { display: block; color: #fff; font-size: 16px; }
         .item-scuola small { color: #888; font-size: 13px; }
-        #debug { color: #ff00ff; font-size: 12px; margin-top: 10px; }
+        #debug { color: #777; font-size: 12px; margin-top: 10px; }
 
         /* Stile per il bottone Scuola Mancante */
         .btn-mancante {
@@ -694,7 +694,7 @@
     <section id="home" class="hero">
         <div class="hero-content">
             <h1>Up to You</h1>
-            <p class="subtitle">Clear choices, bright Future.</p>
+            <p class="subtitle">Clear choices, bright future.</p>
             <div class="description" style="color: #ffffff;">
                 <p>
                     <strong>UpToYou</strong> è l'ecosistema di orientamento che ti accompagna dalle medie fino al mondo del lavoro. 
@@ -724,7 +724,7 @@
             <span class="lente">🔍</span>
             <div id="tendina"></div>
         </div>
-        <div id="debug">In attesa di digitazione...</div>
+        <div id="debug">Scrivi almeno 2 lettere del nome o del comune.</div>
         <small style="color: #777; margin-top: 10px; font-size: 0.85rem; display: none;">* Scrivi il nome della scuola e clicca sulla lente per cercare.</small>
 
         <!-- CONTENITORE PULSANTI (FILTRI + SCUOLA MANCANTE) -->
@@ -827,7 +827,7 @@
         <div class="footer-grid">
             <div class="footer-col">
                 <div class="logo">UP<span>TOYOU</span></div>
-                <p>La piattaforma leader nell'orientamento scolastico e professionale per le nuove generazioni.</p>
+                <p>Orientamento scolastico e professionale per le nuove generazioni.</p>
             </div>
             <div class="footer-col">
                 <h4>Link Utili</h4>
@@ -847,8 +847,8 @@
             <div class="footer-col">
                 <h4>Contatti</h4>
                 <ul>
-                    <li>Email: info@uptoyou.it</li>
-                    <li>Roma, Italia</li>
+                    <li>Email: info.uptoyou.team@gmail.com</li>
+                    <li>Toscana, Italia</li>
                 </ul>
             </div>
         </div>
@@ -863,7 +863,7 @@
         <div id="ai-window" style="display: none; width: 300px; height: 400px; background: white; border: 1px solid #ddd; border-radius: 15px; flex-direction: column; box-shadow: 0 5px 20px rgba(0,0,0,0.2); position: absolute; bottom: 80px; right: 0; overflow: hidden;">
             <div style="background: #8e44ad; color: white; padding: 15px; font-weight: bold;">UpToYou Mentor AI</div>
             <div id="ai-messages" style="flex: 1; padding: 10px; overflow-y: auto; font-size: 14px; color: #333; max-height: 280px; background: #fdfdfd;">
-                <p>Ciao! Sono il tuo orientatore. Di cosa hai paura o cosa ti incuriosisce della scelta della scuola?</p>
+                <p>Ciao! Sono il tuo orientatore. Cosa ti incuriosisce o ti fa venire dubbi sulla scelta della scuola?</p>
             </div>
             <div style="padding: 10px; border-top: 1px solid #eee; display: flex; background: white;">
                 <input type="text" id="ai-input" placeholder="Scrivi qui..." style="flex: 1; border: 1px solid #ddd; border-radius: 5px; padding: 8px; color: black; outline: none;">
@@ -904,7 +904,7 @@
                         .limit(10);
 
                     if (error) { 
-                        debug.innerText = "ERRORE: " + error.message; 
+                        debug.innerText = "Ricerca non disponibile, riprova tra poco."; 
                         return; 
                     }
 
