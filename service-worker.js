@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uptoyou-local-cache-v1';
+const CACHE_NAME = 'uptoyou-local-cache-v2';
 
 // I file che l'utente vuole ESCLUSIVAMENTE disponibili in locale (offline)
 const ASSETS_TO_CACHE = [

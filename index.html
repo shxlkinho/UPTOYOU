@@ -615,6 +615,74 @@
             .hero-content h1 { font-size: 2.8rem; }
             .hero-card-container { width: 100%; }
         }
+        /* ===== Hero disegnato (griglia a puntini) + arancione per il test ===== */
+        :root { --test-1: #ff6a00; --test-2: #ffa040; }
+        html { scroll-behavior: smooth; }
+        #cerca { scroll-margin-top: 90px; }
+        .home-hero { position: relative; overflow: hidden; min-height: 82vh; display: flex; align-items: center; padding: 140px 5% 80px; background: #080808; }
+        .hero-bg { position: absolute; inset: 0; pointer-events: none;
+            background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 28px 28px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%); mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%); }
+        .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; animation: blobFloat 18s ease-in-out infinite alternate; }
+        .blob.b1 { width: 520px; height: 520px; background: #1f6fd1; top: -160px; right: -80px; }
+        .blob.b2 { width: 420px; height: 420px; background: #00b8c7; bottom: -200px; left: -120px; opacity: .35; animation-delay: -6s; }
+        .blob.b3 { width: 300px; height: 300px; background: var(--test-1); top: 38%; right: 18%; opacity: .28; animation-delay: -11s; }
+        @keyframes blobFloat { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,30px) scale(1.08); } }
+        @media (prefers-reduced-motion: reduce) { .blob { animation: none; } html { scroll-behavior: auto; } }
+        .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+        .hero-text { text-align: left; }
+        .hero-kicker { display: inline-block; font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: rgba(79,172,254,0.08); border: 1px solid rgba(79,172,254,0.25); padding: 6px 12px; border-radius: 999px; margin-bottom: 22px; }
+        .home-title { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.08; font-weight: 800; color: #fff; margin: 0 0 20px; }
+        .home-title span { background: linear-gradient(to right, var(--accent), var(--accent-sec)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .home-lead { font-size: 1.15rem; color: #cfcfcf; max-width: 560px; line-height: 1.6; margin: 0 0 30px; }
+        .home-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+        .home-btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border-radius: 14px; font: 600 1rem 'Poppins', sans-serif; text-decoration: none; cursor: pointer; border: 0; transition: var(--transition-smooth); }
+        .home-btn--test { background: linear-gradient(135deg, var(--test-1), var(--test-2)); color: #140800; box-shadow: 0 10px 30px rgba(255,106,0,0.35); }
+        .home-btn--test:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(255,106,0,0.5); }
+        .home-btn--ghost { background: rgba(255,255,255,0.04); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+        .home-btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+        .home-note { margin-top: 18px; font-size: .88rem; color: var(--text-dim); }
+        .hero-preview { background: rgba(20,20,20,0.72); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.09); border-radius: 24px; padding: 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.5); transform: rotate(1.5deg); }
+        .pv-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .pv-tag { font-size: .75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .08em; }
+        .pv-dots { display: flex; gap: 5px; } .pv-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+        .pv-label { font-size: .8rem; font-weight: 600; color: var(--test-2); margin: 0 0 4px; }
+        .pv-row { display: flex; justify-content: space-between; gap: 12px; font-size: .92rem; color: #d4d4d4; margin-top: 12px; }
+        .pv-row--top { margin-top: 0; font-size: 1.25rem; color: #fff; }
+        .pv-row--top span { font-weight: 800; color: var(--test-2); }
+        .pv-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.07); margin-top: 6px; overflow: hidden; }
+        .pv-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(to right, var(--accent), var(--accent-sec)); }
+        .pv-bar--top { height: 9px; } .pv-bar--top span { background: linear-gradient(to right, var(--test-1), var(--test-2)); }
+        .pv-why { font-size: .84rem; color: var(--text-dim); margin: 12px 0 4px; line-height: 1.5; }
+        .pv-why b { color: #e6e6e6; }
+        .pv-cta { width: 100%; margin-top: 20px; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,106,0,0.45); background: rgba(255,106,0,0.08); color: var(--test-2); font: 600 .95rem 'Poppins', sans-serif; cursor: pointer; transition: var(--transition-smooth); }
+        .pv-cta:hover { background: var(--test-1); color: #140800; border-color: var(--test-1); }
+        .how { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
+        .how-title { text-align: center; font-size: clamp(1.8rem, 3vw, 2.4rem); color: #fff; margin: 0 0 36px; }
+        .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .how-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 26px; text-align: left; }
+        .how-card h3 { color: #fff; margin: 14px 0 8px; font-size: 1.2rem; }
+        .how-card p { color: var(--text-dim); font-size: .95rem; line-height: 1.6; margin: 0 0 14px; }
+        .how-step { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; font-weight: 800; color: #000; background: linear-gradient(135deg, var(--accent), var(--accent-sec)); }
+        .how-link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: .95rem; }
+        .how-card--test { border-color: rgba(255,106,0,0.35); box-shadow: 0 10px 40px rgba(255,106,0,0.08); }
+        .how-card--test .how-step { background: linear-gradient(135deg, var(--test-1), var(--test-2)); }
+        .how-card--test .how-link { color: var(--test-2); }
+        .teachers { margin-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px; border-radius: 20px; background: linear-gradient(135deg, rgba(79,172,254,0.08), rgba(0,242,254,0.03)); border: 1px solid rgba(79,172,254,0.22); text-align: left; }
+        .teachers h3 { color: #fff; margin: 0 0 8px; font-size: 1.35rem; }
+        .teachers p { color: #cfcfcf; margin: 0; max-width: 680px; line-height: 1.6; }
+        .teachers .hero-kicker { margin-bottom: 14px; }
+        @media (max-width: 968px) {
+            .home-hero { min-height: auto; padding: 120px 6% 60px; }
+            .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+            .hero-text { text-align: center; }
+            .home-lead { margin-left: auto; margin-right: auto; }
+            .home-cta { justify-content: center; }
+            .hero-preview { transform: none; max-width: 420px; margin: 0 auto; width: 100%; }
+            .blob.b1 { width: 340px; height: 340px; } .blob.b3 { right: 0; top: 60%; }
+            .how-grid { grid-template-columns: 1fr; }
+            .teachers { flex-direction: column; align-items: flex-start; }
+        }
     </style>
 </head>
 <body>
@@ -657,52 +725,65 @@
         </ul>
     </nav>
 </header>
-<!-- ============================================================
-         NUOVA HERO SECTION CON CAROSELLO
-         ============================================================ -->
-    <section class="hero-carousel-section">
-        <div class="carousel-bg active" style="background-image: url('carousel-studio.jpg');"></div>
-        <div class="carousel-bg" style="background-image: url('carousel-team.jpg');"></div>
-        <div class="carousel-bg" style="background-image: url('carousel-tech.jpg');"></div>
-        <div class="carousel-bg" style="background-image: url('carousel-futuro.jpg');"></div>
-
-        <div class="carousel-dark-overlay"></div>
-
-        <div class="carousel-controls">
-            <div class="carousel-arrow" onclick="moveSlide(-1)">&lt;</div>
-            <div class="carousel-arrow" onclick="moveSlide(1)">&gt;</div>
-        </div>
-
-        <div class="carousel-content">
-            <h1 style="color: #4facfe;">Clear choices, bright future.</h1>
-            <p>Orientamento scolastico e lezioni personalizzate per studenti dalle medie alle superiori.</p>
-        </div>
-
-        <div class="carousel-dots">
-            <div class="carousel-dot active" onclick="setSlide(1)"></div>
-            <div class="carousel-dot" onclick="setSlide(2)"></div>
-            <div class="carousel-dot" onclick="setSlide(3)"></div>
-            <div class="carousel-dot" onclick="setSlide(4)"></div>
+<section class="home-hero" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+        <div class="hero-inner">
+            <div class="hero-text">
+                <span class="hero-kicker">Orientamento per le superiori</span>
+                <h1 id="hero-title" class="home-title">Scegli la scuola superiore <span>giusta per te</span></h1>
+                <p class="home-lead">Un test di orientamento gratuito, le schede degli indirizzi e le recensioni delle scuole scritte da chi le frequenta.</p>
+                <div class="home-cta">
+                    <button type="button" class="home-btn home-btn--test" onclick="showTest()">Fai il test gratuito</button>
+                    <a class="home-btn home-btn--ghost" href="#cerca">Cerca una scuola</a>
+                </div>
+                <p class="home-note">Gratuito · senza registrazione · risultato spiegato</p>
+            </div>
+            <aside class="hero-preview" aria-label="Esempio di risultato del test">
+                <div class="pv-head"><span class="pv-tag">Esempio di risultato</span><span class="pv-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                <p class="pv-label">Più affine</p>
+                <div class="pv-row pv-row--top"><strong>Liceo scientifico</strong><span>88%</span></div>
+                <div class="pv-bar pv-bar--top"><span style="width:88%"></span></div>
+                <p class="pv-why"><b>Perché:</b> ti interessano «matematica» e «scienze». Equilibrio tra teoria e laboratorio.</p>
+                <div class="pv-row"><span>Tecnico informatica</span><span>81%</span></div>
+                <div class="pv-bar"><span style="width:81%"></span></div>
+                <div class="pv-row"><span>Liceo scienze applicate</span><span>79%</span></div>
+                <div class="pv-bar"><span style="width:79%"></span></div>
+                <button type="button" class="pv-cta" onclick="showTest()">Scopri il tuo risultato →</button>
+            </aside>
         </div>
     </section>
 
-   <div class="linea-inizia-sottile">
-    <button class="btn-inizia-linea" onclick="scrollToHero()">
-        <span>inizia</span>
-    </button>
-</div>
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Up to You</h1>
-            <p class="subtitle">Clear choices, bright future.</p>
-            <div class="description" style="color: #ffffff;">
-                <p>
-                    <strong>UpToYou</strong> è l'ecosistema di orientamento che ti accompagna dalle medie fino al mondo del lavoro. 
-                    Offriamo lezioni, recensioni autentiche e percorsi pensati per valorizzare il tuo potenziale.
-                </p>
-                <p>Costruisci oggi il tuo domani con i nostri strumenti digitali.</p>
-            </div>
+    <section class="how" aria-labelledby="how-title">
+        <h2 id="how-title" class="how-title">Come funziona</h2>
+        <div class="how-grid">
+            <article class="how-card how-card--test">
+                <span class="how-step">1</span>
+                <h3>Fai il test</h3>
+                <p>Rispondi d'istinto alle domande: non ci sono risposte giuste o sbagliate.</p>
+                <a class="how-link" href="javascript:void(0)" onclick="showTest()">Inizia il test →</a>
+            </article>
+            <article class="how-card">
+                <span class="how-step">2</span>
+                <h3>Scopri gli indirizzi</h3>
+                <p>Vedi gli indirizzi più affini a te e cosa si studia davvero, materia per materia.</p>
+                <a class="how-link" href="rapido.html">Esplora le materie →</a>
+            </article>
+            <article class="how-card">
+                <span class="how-step">3</span>
+                <h3>Trova la scuola</h3>
+                <p>Cerca le superiori per nome, comune o con i filtri e leggi le recensioni.</p>
+                <a class="how-link" href="#cerca">Cerca una scuola →</a>
+            </article>
         </div>
+        <div class="teachers">
+            <div>
+                <span class="hero-kicker">Per docenti e scuole</span>
+                <h3>Porta UpToYou nelle tue classi terze</h3>
+                <p>Account di classe gestiti dal docente per i ragazzi sotto i 14 anni: nessuna password per gli alunni e nessun dato personale raccolto. Il docente abilita gli accessi e segue la classe.</p>
+            </div>
+            <a class="home-btn home-btn--ghost" href="mailto:info.uptoyou.team@gmail.com?subject=UpToYou%20per%20la%20mia%20scuola">Richiedi l'attivazione</a>
+        </div>
+    </section>
 
         <div class="hero-card-container">
             <a href="javascript:void(0)" class="card-custom card-test" onclick="showTest()" style="width: 100%; max-width: 500px;">
@@ -716,7 +797,7 @@
         </div>
     </section>
 
-  <section class="search-section">
+  <section class="search-section" id="cerca">
         <h1 style="color: #ff00ff; margin-bottom: 20px;">Cerca la tua scuola</h1>
         
         <div class="search-box">
