@@ -1,12 +1,22 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="icon" type="image/png" href="img/icon-192.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orientamento Rapido - Up to You</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Orientamento Rapido - Up to You">
+    <meta property="og:description" content="Test di orientamento gratuito e recensioni moderate delle scuole superiori.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/rapido.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
     <style>
     /* 1. SEZIONE PRINCIPALE */
     .grid-section {
@@ -90,6 +100,10 @@
         .grid-container { grid-template-columns: 1fr; }
     }
 </style>
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
 </head>
 <body>
 
@@ -110,21 +124,20 @@
 <ul class="nav-links" id="nav-links-container">
             <li><a href="index.html">Home</a></li>
             <li class="dropdown">
-                <a href="#">Lezioni ▾</a>
-                <ul class="dropdown-menu">
-                    <li><a href="Lezioni/elementari.html">Elementari</a></li>
-                    <li><a href="Lezioni/medie.html">Medie</a></li>
-                    <li><a href="Lezioni/superiori.html">Superiori</a></li>
-                </ul>
-            </li>
-            <li class="dropdown">
                 <a href="#">Orientamento ▾</a>
                 <ul class="dropdown-menu">
                     <li><a href="guidato.html">Orientamento Guidato</a></li>
                     <li><a href="rapido.html">Orientamento Rapido</a></li>
                 </ul>
             </li>
-            <li><a href="contact.html">Contatti</a></li>
+            <li class="dropdown">
+                <a href="#">Per le scuole ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                    <li><a href="classe.html">Accesso classe</a></li>
+                </ul>
+            </li>
+            <li><a href="contatti.html">Contatti</a></li>
             <li id="auth-nav-item" class="nav-auth-container"></li>
         </ul>
     </nav>
@@ -135,52 +148,52 @@
        <p class="intro-p"> Scegli la tua materia preferita per orientarti verso il percorso più coerente alle tue passioni.</p>
         
         <div class="grid-container">
-            <a href="Rapido(materie)/Italiano.html" class="materia-btn">
-                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=2000&auto=format&fit=crop">
+            <a href="materie/italiano.html" class="materia-btn">
+                <img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=2000&auto=format&fit=crop">
                 <span>Italiano</span>
             </a>
             
-            <a href="Rapido(materie)/Matematica.html" class="materia-btn">
-                <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=400&h=250&fit=crop">
+            <a href="materie/matematica.html" class="materia-btn">
+                <img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=400&h=250&fit=crop">
                 <span>Matematica</span>
             </a>
             
-            <a href="Rapido(materie)/Inglese.html" class="materia-btn">
-                <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=400&h=250&fit=crop">
+            <a href="materie/inglese.html" class="materia-btn">
+                <img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=400&h=250&fit=crop">
                 <span>Lingue</span>
             </a>
             
-            <a href="Rapido(materie)/Storia.html" class="materia-btn">
-                <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=400&h=250&fit=crop">
+            <a href="materie/storia.html" class="materia-btn">
+                <img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=400&h=250&fit=crop">
                 <span>Storia</span>
             </a>
             
-            <a href="Rapido(materie)/Geografia.html" class="materia-btn">
-                <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=400&h=250&fit=crop">
+            <a href="materie/geografia.html" class="materia-btn">
+                <img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=400&h=250&fit=crop">
                 <span>Geografia</span>
             </a>
             
-            <a href="Rapido(materie)/Scienze.html" class="materia-btn">
-                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=400&h=250&fit=crop">
+            <a href="materie/scienze.html" class="materia-btn">
+                <img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=400&h=250&fit=crop">
                 <span>Scienze</span>
             </a>
             
-            <a href="Rapido(materie)/Arte.html" class="materia-btn">
-                <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?q=80&w=400&h=250&fit=crop">
+            <a href="materie/arte.html" class="materia-btn">
+                <img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?q=80&w=400&h=250&fit=crop">
                 <span>Arte</span>
             </a>
             
-            <a href="Rapido(materie)/Musica.html" class="materia-btn">
-                <img src="https://images.unsplash.com/photo-1573871666457-7c7329118cf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80">
+            <a href="materie/musica.html" class="materia-btn">
+                <img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1573871666457-7c7329118cf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80">
                 <span>Musica</span>
             </a>
             
-            <a href="Rapido(materie)/Tecnologia.html" class="materia-btn">
-                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&h=250&fit=crop">
+            <a href="materie/tecnologia.html" class="materia-btn">
+                <img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&h=250&fit=crop">
                 <span>Tecnologia</span>
             </a>
             
-            <a href="Rapido(materie)/Educazione Fisica.html" class="materia-btn last">
+            <a href="materie/educazione_fisica.html" class="materia-btn last">
                 <img src="https://images.pexels.com/photos/2834917/pexels-photo-2834917.jpeg">
                 <span>Ed. Fisica</span>
             </a>
@@ -191,41 +204,41 @@
     <div class="footer-grid">
         <div class="footer-col">
             <div class="logo">UP<span>TOYOU</span></div>
-            <p>Orientamento scolastico e professionale per le nuove generazioni.</p>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
         </div>
         <div class="footer-col">
-            <h4>Link Utili</h4>
+            <h4>Orientamento</h4>
             <ul>
-                <li><a href="guidato.html">Orientamento Guidato</a></li>
-                <li><a href="rapido.html">Orientamento Rapido</a></li>
+                <li><a href="test.html">Test di orientamento</a></li>
+                <li><a href="guidato.html">Orientamento guidato</a></li>
+                <li><a href="rapido.html">Orientamento rapido</a></li>
             </ul>
         </div>
         <div class="footer-col">
-            <h4>Supporto</h4>
+            <h4>Informazioni</h4>
             <ul>
-                <li>Privacy Policy</li>
-                <li>Termini di Servizio</li>
-                <li><a href="contact.html">Contattaci</a></li>
+                <li><a href="storia.html">La nostra storia</a></li>
+                <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="termini.html">Termini di servizio</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
             </ul>
         </div>
         <div class="footer-col">
             <h4>Contatti</h4>
             <ul>
-                <li>Email: info.uptoyou.team@gmail.com</li>
-                <li>Toscana, Italia</li>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
             </ul>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>&copy; 2026 Up to You. Tutti i diritti riservati.</p>
-        <p>Designed with Excellence</p>
+        <p>&copy; 2026 UpToYou</p>
     </div>
 </footer>
 </body>
 
     <!-- 1. Libreria Supabase -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- 2. Il tuo nuovo file logica (assicurati che il percorso sia giusto) -->
-<script src="script.js"></script>
 </html>

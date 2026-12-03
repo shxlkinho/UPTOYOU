@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnico Sistema Moda - Sbocchi Futuri</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Tecnico Sistema Moda - Sbocchi Futuri">
+    <meta property="og:description" content="Test di orientamento gratuito e recensioni moderate delle scuole superiori.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/indirizzi/tecnico_moda.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="indirizzi.css">
+    <script src="../js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/app.js"></script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">UP<span>TOYOU</span></a></div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Orientati ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../rapido.html">Orientamento Rapido</a></li>
+                    <li><a href="../guidato.html">Orientamento Guidato</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Per le scuole ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../per-le-scuole.html">Per le scuole</a></li>
+                    <li><a href="../classe.html">Accesso classe</a></li>
+                </ul>
+            </li>
+            <li><a href="../contatti.html">Contatti</a></li>
+            <li id="auth-nav-item" class="nav-auth-container"></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- TITOLO TOP -->
+    <div class="materia-title-outer">
+        <h1>Sistema Moda</h1>
+    </div>
+
+    <!-- STRISCIA HERO CON IMMAGINE E TESTO -->
+    <section class="hero-materia">
+        <div class="hero-container">
+            <div class="hero-image-side">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1200" alt="Fashion Design e Filiera Tessile">
+            </div>
+            
+            <div class="hero-text-side">
+                <p>
+                    L'indirizzo Sistema Moda ti proietta nel cuore pulsante del Made in Italy. Imparerai a conoscere i materiali tessili, a progettare collezioni di abbigliamento e accessori utilizzando software specifici e a gestire le strategie di marketing e distribuzione. È un percorso tecnico-creativo che ti insegna a bilanciare l'ispirazione artistica con le esigenze di produzione industriale, con un'attenzione crescente verso la sostenibilità dei materiali e l'innovazione tecnologica dei processi.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENITORE SBOCCHI RIPRISTINATO -->
+    <div class="sbocchi-intro">
+        <h2>Possibili Sbocchi Futuri</h2>
+        <p>
+            Il diploma tecnico nella moda apre le porte a uffici stile, laboratori di campionatura e reparti di controllo qualità delle grandi case di moda. Se desideri proseguire gli studi, è la base perfetta per il Polimoda, l'Istituto Marangoni, o facoltà come Fashion Design e Marketing. Potrai lavorare come Fashion Designer junior, Product Manager, Fashion Coordinator o esperto in nobilitazione dei tessuti, contribuendo al successo internazionale dell'eccellenza tessile italiana.
+        </p>
+    </div>
+    
+    <!-- GRID DELLE CARD -->
+    <div class="info-container">
+        <!-- Card 1 -->
+        <div class="info-card">
+            <div class="card-image"><img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1537832816519-689ad163238b?q=80&w=800"></div>
+            <div class="card-content">
+                <h3>Ideazione & Design</h3>
+                <p>Sbocchi in Uffici Stile e Creatività.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Collaborazione alla creazione di bozzetti, studio dei trend di mercato, ricerca di materiali e sviluppo dell'identità visiva delle collezioni.</div>
+            </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="info-card">
+            <div class="card-image"><img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1542435503-956c469947f6?q=80&w=400&h=250&fit=crop"></div>
+            <div class="card-content">
+                <h3>Produzione & Tecnologia</h3>
+                <p>Sbocchi in Modellistica e Manifattura.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Sviluppo del cartamodello, gestione dei processi di taglio e confezione industriale e utilizzo di sistemi CAD per la moda.</div>
+            </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="info-card">
+            <div class="card-image"><img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800"></div>
+            <div class="card-content">
+                <h3>Marketing & Retail</h3>
+                <p>Sbocchi in Brand Management e Vendite.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Pianificazione delle strategie commerciali, visual merchandising, gestione degli store e promozione del brand sui canali digitali.</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTTONI DI NAVIGAZIONE -->
+    <div class="bottom-nav">
+        <a href="../rapido.html" class="btn-bottom">&larr; Altri Indirizzi</a>
+        <a href="../contatti.html" class="help-link">Domande?</a>
+        <a href="../guidato.html" class="btn-bottom">Orientamento Guidato</a>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo">UP<span>TOYOU</span></div>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Orientamento</h4>
+            <ul>
+                <li><a href="../test.html">Test di orientamento</a></li>
+                <li><a href="../guidato.html">Orientamento guidato</a></li>
+                <li><a href="../rapido.html">Orientamento rapido</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="../storia.html">La nostra storia</a></li>
+                <li><a href="../per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="../privacy.html">Privacy</a></li>
+                <li><a href="../termini.html">Termini di servizio</a></li>
+                <li><a href="../contatti.html">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contatti</h4>
+            <ul>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 UpToYou</p>
+    </div>
+</footer>
+
+</body>
+</html>

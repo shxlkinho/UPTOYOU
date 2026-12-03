@@ -1,13 +1,24 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="icon" type="image/png" href="img/icon-192.png">
     <link rel="manifest" href="manifest.json">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Up to You - Orientamento Professionale</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link href="style.css" rel="stylesheet">
+    <title>UpToYou · Scegli la scuola superiore giusta per te</title>
+    <meta name="description" content="Test di orientamento gratuito, schede di tutti gli indirizzi e recensioni delle scuole superiori controllate una per una.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="UpToYou · Scegli la scuola superiore giusta per te">
+    <meta property="og:description" content="Test di orientamento gratuito, schede di tutti gli indirizzi e recensioni delle scuole superiori controllate una per una.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link href="css/style.css" rel="stylesheet">
     <style>
 
         :root {
@@ -318,7 +329,7 @@
         .item-scuola:hover { background: #1a1a1a; border-left: 4px solid #ff00ff; }
         .item-scuola strong { display: block; color: #fff; font-size: 16px; }
         .item-scuola small { color: #888; font-size: 13px; }
-        #debug { color: #777; font-size: 12px; margin-top: 10px; }
+        #debug { color: #ff00ff; font-size: 12px; margin-top: 10px; }
 
         /* Stile per il bottone Scuola Mancante */
         .btn-mancante {
@@ -350,7 +361,7 @@
            NUOVA HERO SECTION CON CAROSELLO E CTA AZZURRA
            ============================================================ */
         .hero-carousel-section {
-            background-image: url('placeholder_dark_blurred_library.jpg'); 
+            background-color: #080808;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -601,6 +612,7 @@
             max-width: 900px; margin: 0 auto; border-radius: 30px; overflow: hidden;
             box-shadow: 0 0 40px rgba(79, 172, 254, 0.2); aspect-ratio: 16/9; border: 1px solid rgba(255,255,255,0.1);
         }
+        .video-container { position: relative; }
         .video-container iframe { width: 100%; height: 100%; border: none; }
 
         #test-section { display: none; background: #000; padding: 20px 0; }
@@ -615,33 +627,67 @@
             .hero-content h1 { font-size: 2.8rem; }
             .hero-card-container { width: 100%; }
         }
-        /* ===== Hero disegnato (griglia a puntini) + arancione per il test ===== */
+        .yt-facade { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; cursor: pointer; color: #fff; font-family: inherit;
+            background: radial-gradient(circle at center, rgba(79,172,254,0.18), transparent 60%), #0b0b0b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border-radius: inherit; }
+        .yt-play { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font-size: 1.8rem; background: linear-gradient(to right, var(--accent), var(--accent-sec)); color: #000; padding-left: 6px; }
+        .yt-note { font-size: 0.85rem; color: var(--text-dim); max-width: 80%; }
+        .carousel-arrow, .carousel-dot { border: 0; font-family: inherit; }
+
+        /* ===== Home 2026-11: parte alta più chiara ===== */
+        .home-title { font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 1.12; color: #fff; margin-bottom: 18px; letter-spacing: -0.5px; }
+        .home-title span { background: linear-gradient(to right, var(--accent), var(--accent-sec)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .home-lead { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: rgba(255,255,255,0.85); max-width: 680px; margin: 0 auto 30px; }
+        .home-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .home-btn { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; border-radius: 14px; font: 700 1.05rem 'Poppins', sans-serif; cursor: pointer; text-decoration: none; transition: var(--transition-smooth); border: 1px solid transparent; }
+        .home-btn--primary { background: linear-gradient(to right, var(--accent), var(--accent-sec)); color: #000; box-shadow: 0 8px 26px rgba(79,172,254,0.35); }
+        .home-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(79,172,254,0.5); }
+        .home-btn--ghost { background: rgba(255,255,255,0.06); color: #fff; border-color: rgba(255,255,255,0.25); }
+        .home-btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+        .home-note { font-size: 0.9rem; color: rgba(255,255,255,0.65); margin: 16px 0 0; }
+        .how { padding: 90px 5% 30px; max-width: 1200px; margin: 0 auto; }
+        .how h2, .search-title { font-size: clamp(1.8rem, 4vw, 2.4rem); text-align: center; margin-bottom: 34px; }
+        .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+        .how-card { position: relative; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 22px; padding: 30px 26px 26px; display: flex; flex-direction: column; }
+        .how-step { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #000; background: linear-gradient(to right, var(--accent), var(--accent-sec)); margin-bottom: 16px; }
+        .how-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .how-card p { color: var(--text-dim); font-size: 0.96rem; flex: 1; margin-bottom: 18px; }
+        .how-link { align-self: flex-start; background: none; border: 0; padding: 0; color: var(--accent); font: 600 0.95rem 'Poppins', sans-serif; cursor: pointer; text-decoration: none; }
+        .how-link:hover { text-decoration: underline; }
+        .trust-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 34px 0 0; padding: 0; }
+        .trust-row li { color: #cfcfcf; font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
+        .trust-row li::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.6); box-shadow: inset 0 0 0 4px rgba(8,8,8,1); flex: 0 0 16px; }
+        .search-title { margin-bottom: 10px; color: #fff; }
+        .search-sub { color: var(--text-dim); margin-bottom: 26px; max-width: 560px; }
+        #debug:empty { display: none; }
+        .schools-band { max-width: 1100px; margin: 10px auto 60px; padding: 28px 32px; border-radius: 22px; background: rgba(79,172,254,0.06); border: 1px solid rgba(79,172,254,0.25); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+        .schools-band h2 { font-size: 1.35rem; margin-bottom: 4px; }
+        .schools-band p { color: var(--text-dim); margin: 0; }
+        @media (max-width: 968px) {
+            .schools-band { margin: 10px 5% 50px; } .how { padding-top: 60px; }
+            .trust-row { flex-direction: column; align-items: flex-start; max-width: 420px; margin-left: auto; margin-right: auto; }
+        }
+
+        /* ===== Hero disegnato (niente foto) + arancione per il test ===== */
         :root { --test-1: #ff6a00; --test-2: #ffa040; }
-        html { scroll-behavior: smooth; }
-        #cerca { scroll-margin-top: 90px; }
         .home-hero { position: relative; overflow: hidden; min-height: 82vh; display: flex; align-items: center; padding: 140px 5% 80px; background: #080808; }
         .hero-bg { position: absolute; inset: 0; pointer-events: none;
-            background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 28px 28px;
+            background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 28px 28px;
             -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%); mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%); }
         .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; animation: blobFloat 18s ease-in-out infinite alternate; }
         .blob.b1 { width: 520px; height: 520px; background: #1f6fd1; top: -160px; right: -80px; }
         .blob.b2 { width: 420px; height: 420px; background: #00b8c7; bottom: -200px; left: -120px; opacity: .35; animation-delay: -6s; }
         .blob.b3 { width: 300px; height: 300px; background: var(--test-1); top: 38%; right: 18%; opacity: .28; animation-delay: -11s; }
         @keyframes blobFloat { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,30px) scale(1.08); } }
-        @media (prefers-reduced-motion: reduce) { .blob { animation: none; } html { scroll-behavior: auto; } }
+        @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
         .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
         .hero-text { text-align: left; }
         .hero-kicker { display: inline-block; font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: rgba(79,172,254,0.08); border: 1px solid rgba(79,172,254,0.25); padding: 6px 12px; border-radius: 999px; margin-bottom: 22px; }
-        .home-title { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.08; font-weight: 800; color: #fff; margin: 0 0 20px; }
-        .home-title span { background: linear-gradient(to right, var(--accent), var(--accent-sec)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .home-lead { font-size: 1.15rem; color: #cfcfcf; max-width: 560px; line-height: 1.6; margin: 0 0 30px; }
-        .home-cta { display: flex; gap: 14px; flex-wrap: wrap; }
-        .home-btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border-radius: 14px; font: 600 1rem 'Poppins', sans-serif; text-decoration: none; cursor: pointer; border: 0; transition: var(--transition-smooth); }
+        .home-hero .home-title { text-align: left; }
+        .home-hero .home-lead { margin-left: 0; text-align: left; }
+        .home-hero .home-cta { justify-content: flex-start; }
+        .home-hero .home-note { text-align: left; }
         .home-btn--test { background: linear-gradient(135deg, var(--test-1), var(--test-2)); color: #140800; box-shadow: 0 10px 30px rgba(255,106,0,0.35); }
         .home-btn--test:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(255,106,0,0.5); }
-        .home-btn--ghost { background: rgba(255,255,255,0.04); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
-        .home-btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
-        .home-note { margin-top: 18px; font-size: .88rem; color: var(--text-dim); }
         .hero-preview { background: rgba(20,20,20,0.72); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.09); border-radius: 24px; padding: 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.5); transform: rotate(1.5deg); }
         .pv-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
         .pv-tag { font-size: .75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .08em; }
@@ -657,33 +703,70 @@
         .pv-why b { color: #e6e6e6; }
         .pv-cta { width: 100%; margin-top: 20px; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,106,0,0.45); background: rgba(255,106,0,0.08); color: var(--test-2); font: 600 .95rem 'Poppins', sans-serif; cursor: pointer; transition: var(--transition-smooth); }
         .pv-cta:hover { background: var(--test-1); color: #140800; border-color: var(--test-1); }
-        .how { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
-        .how-title { text-align: center; font-size: clamp(1.8rem, 3vw, 2.4rem); color: #fff; margin: 0 0 36px; }
-        .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-        .how-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 26px; text-align: left; }
-        .how-card h3 { color: #fff; margin: 14px 0 8px; font-size: 1.2rem; }
-        .how-card p { color: var(--text-dim); font-size: .95rem; line-height: 1.6; margin: 0 0 14px; }
-        .how-step { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; font-weight: 800; color: #000; background: linear-gradient(135deg, var(--accent), var(--accent-sec)); }
-        .how-link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: .95rem; }
         .how-card--test { border-color: rgba(255,106,0,0.35); box-shadow: 0 10px 40px rgba(255,106,0,0.08); }
         .how-card--test .how-step { background: linear-gradient(135deg, var(--test-1), var(--test-2)); }
         .how-card--test .how-link { color: var(--test-2); }
-        .teachers { margin-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px; border-radius: 20px; background: linear-gradient(135deg, rgba(79,172,254,0.08), rgba(0,242,254,0.03)); border: 1px solid rgba(79,172,254,0.22); text-align: left; }
-        .teachers h3 { color: #fff; margin: 0 0 8px; font-size: 1.35rem; }
-        .teachers p { color: #cfcfcf; margin: 0; max-width: 680px; line-height: 1.6; }
-        .teachers .hero-kicker { margin-bottom: 14px; }
         @media (max-width: 968px) {
             .home-hero { min-height: auto; padding: 120px 6% 60px; }
             .hero-inner { grid-template-columns: 1fr; gap: 36px; }
-            .hero-text { text-align: center; }
-            .home-lead { margin-left: auto; margin-right: auto; }
-            .home-cta { justify-content: center; }
+            .hero-text, .home-hero .home-title, .home-hero .home-lead, .home-hero .home-note { text-align: center; }
+            .home-hero .home-lead { margin-left: auto; }
+            .home-hero .home-cta { justify-content: center; }
             .hero-preview { transform: none; max-width: 420px; margin: 0 auto; width: 100%; }
             .blob.b1 { width: 340px; height: 340px; } .blob.b3 { right: 0; top: 60%; }
-            .how-grid { grid-template-columns: 1fr; }
-            .teachers { flex-direction: column; align-items: flex-start; }
         }
+
+        /* ===== Ricerca scuole 2026-11 ===== */
+        .search-section .search-box { max-width: 660px; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; background: rgba(255,255,255,0.04); padding: 0 18px; gap: 12px; }
+        .search-section .search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(79,172,254,0.15); }
+        .search-ico { width: 22px; height: 22px; stroke: var(--text-dim); fill: none; stroke-width: 2; flex: 0 0 22px; }
+        .search-section .search-box input { font-size: 1.08rem; padding: 17px 0; font-family: 'Poppins', sans-serif; border: 0 !important; box-shadow: none !important; outline: none !important; background: transparent !important; border-radius: 0; }
+        .search-section .search-box input::placeholder { color: #777; }
+        .search-section #tendina { top: calc(100% + 8px); border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); background: #121212; padding: 6px; }
+        .search-section .item-scuola { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 12px 14px; color: inherit; font-family: inherit; cursor: pointer; }
+        .search-section .item-scuola:hover, .search-section .item-scuola:focus-visible { background: rgba(79,172,254,0.09); border-left: 0; outline: none; }
+        .search-section .item-scuola strong { font-size: .95rem; font-weight: 600; }
+        .search-section .item-scuola small { color: var(--text-dim); }
+        .item-empty { padding: 14px; color: var(--text-dim); font-size: .92rem; }
+        .link-btn { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+        .search-section #debug { color: var(--text-dim); font-size: .85rem; margin-top: 10px; }
+        .search-section #debug:empty { display: none; }
+        .search-tools { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; justify-content: center; }
+        .chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03); color: #e6e6e6; font: 600 .92rem 'Poppins', sans-serif; cursor: pointer; transition: var(--transition-smooth); }
+        .chip svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; }
+        .chip:hover { border-color: var(--accent); color: #fff; }
+        .chip.is-open { background: rgba(79,172,254,0.12); border-color: var(--accent); color: var(--accent); }
+        .chip--quiet { color: var(--text-dim); }
+        .search-panel { width: 100%; max-width: 1000px; margin-top: 22px; background: rgba(18,18,18,0.75); border: 1px solid rgba(255,255,255,0.07); border-radius: 22px; padding: 26px; text-align: left; box-shadow: 0 20px 60px rgba(0,0,0,0.35); }
+        .search-panel[hidden] { display: none; }
+        .search-panel--narrow { max-width: 620px; }
+        .search-panel h3 { font-size: 1.25rem; margin-bottom: 6px; }
+        .panel-sub { color: var(--text-dim); font-size: .92rem; margin-bottom: 18px; }
+        .zone-selects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .zsel span, .sm-field span { display: block; font-size: .82rem; color: var(--text-dim); margin-bottom: 6px; font-weight: 500; }
+        .zsel select, .search-panel .form-scuola-input { width: 100%; background-color: #141414; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; color: #fff; font: 400 .95rem 'Poppins', sans-serif; transition: var(--transition-smooth); margin: 0; }
+        .zsel select { appearance: none; -webkit-appearance: none; padding: 12px 40px 12px 14px; cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a0a0a0' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 14px center; }
+        .search-panel .form-scuola-input { padding: 12px 14px; }
+        .zsel select:focus, .search-panel .form-scuola-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,172,254,0.15); }
+        .zsel select:disabled { opacity: .45; cursor: not-allowed; }
+        .zone-status { color: var(--text-dim); font-size: .9rem; margin: 18px 0 8px; }
+        .zone-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; max-height: 560px; overflow-y: auto; padding-right: 4px; }
+        .zone-results:empty { display: none; }
+        .zone-card { text-align: left; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px; color: inherit; font-family: inherit; cursor: pointer; transition: var(--transition-smooth); }
+        .zone-card:hover, .zone-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); outline: none; }
+        .zone-card strong { display: block; font-size: .9rem; font-weight: 600; line-height: 1.35; margin-bottom: 6px; }
+        .zone-card small { display: block; color: var(--text-dim); font-size: .8rem; }
+        .sm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .sm-wide { grid-column: 1 / -1; }
+        .sm-submit { width: 100%; margin-top: 18px; }
+        @media (max-width: 700px) { .zone-selects, .sm-grid { grid-template-columns: 1fr; } .search-panel { padding: 20px 16px; } }
     </style>
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
 </head>
 <body>
 
@@ -705,14 +788,6 @@
         <ul class="nav-links" id="nav-links-container">
             <li><a href="index.html">Home</a></li>
             <li class="dropdown">
-                <a href="#">Lezioni ▾</a>
-                <ul class="dropdown-menu">
-                    <li><a href="Lezioni/elementari.html">Elementari</a></li>
-                    <li><a href="Lezioni/medie.html">Medie</a></li>
-                    <li><a href="Lezioni/superiori.html">Superiori</a></li>
-                </ul>
-            </li>
-            <li class="dropdown">
                 <a href="#">Orientamento ▾</a>
                 <ul class="dropdown-menu">
                     <li><a href="guidato.html">Orientamento Guidato</a></li>
@@ -720,7 +795,14 @@
                 </ul>
             </li>
 			<li><a href="maturita.html">Maturità</a></li>
-            <li><a href="contact.html">Contatti</a></li>
+            <li class="dropdown">
+                <a href="#">Per le scuole ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                    <li><a href="classe.html">Accesso classe</a></li>
+                </ul>
+            </li>
+            <li><a href="contatti.html">Contatti</a></li>
             <li id="auth-nav-item" class="nav-auth-container"></li>
         </ul>
     </nav>
@@ -731,12 +813,12 @@
             <div class="hero-text">
                 <span class="hero-kicker">Orientamento per le superiori</span>
                 <h1 id="hero-title" class="home-title">Scegli la scuola superiore <span>giusta per te</span></h1>
-                <p class="home-lead">Un test di orientamento gratuito, le schede degli indirizzi e le recensioni delle scuole scritte da chi le frequenta.</p>
+                <p class="home-lead">Un test di orientamento gratuito, le schede di tutti gli indirizzi e le recensioni delle scuole controllate una per una.</p>
                 <div class="home-cta">
                     <button type="button" class="home-btn home-btn--test" onclick="showTest()">Fai il test gratuito</button>
                     <a class="home-btn home-btn--ghost" href="#cerca">Cerca una scuola</a>
                 </div>
-                <p class="home-note">Gratuito · senza registrazione · risultato spiegato</p>
+                <p class="home-note">Senza registrazione · meno di 10 minuti · risultato spiegato</p>
             </div>
             <aside class="hero-preview" aria-label="Esempio di risultato del test">
                 <div class="pv-head"><span class="pv-tag">Esempio di risultato</span><span class="pv-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
@@ -753,101 +835,72 @@
         </div>
     </section>
 
-    <section class="how" aria-labelledby="how-title">
-        <h2 id="how-title" class="how-title">Come funziona</h2>
+   <section id="home" class="how" aria-labelledby="how-title">
+        <h2 id="how-title">Come funziona</h2>
         <div class="how-grid">
             <article class="how-card how-card--test">
                 <span class="how-step">1</span>
                 <h3>Fai il test</h3>
-                <p>Rispondi d'istinto alle domande: non ci sono risposte giuste o sbagliate.</p>
-                <a class="how-link" href="javascript:void(0)" onclick="showTest()">Inizia il test →</a>
+                <p>Circa 35 domande su cosa ti piace e su come impari meglio. Ti suggeriamo i 3 indirizzi più vicini a te e ti spieghiamo perché.</p>
+                <button type="button" class="how-link" onclick="showTest()">Inizia il test →</button>
             </article>
             <article class="how-card">
                 <span class="how-step">2</span>
                 <h3>Scopri gli indirizzi</h3>
-                <p>Vedi gli indirizzi più affini a te e cosa si studia davvero, materia per materia.</p>
-                <a class="how-link" href="rapido.html">Esplora le materie →</a>
+                <p>Licei, tecnici e professionali: quali materie studi, quanto laboratorio fai e cosa puoi fare dopo il diploma.</p>
+                <a class="how-link" href="guidato.html">Esplora gli indirizzi →</a>
             </article>
             <article class="how-card">
                 <span class="how-step">3</span>
-                <h3>Trova la scuola</h3>
-                <p>Cerca le superiori per nome, comune o con i filtri e leggi le recensioni.</p>
+                <h3>Confronta le scuole</h3>
+                <p>Cerca le scuole della tua zona e leggi cosa ne pensano studenti, ex studenti e genitori: voti su didattica, strutture e clima.</p>
                 <a class="how-link" href="#cerca">Cerca una scuola →</a>
             </article>
         </div>
-        <div class="teachers">
-            <div>
-                <span class="hero-kicker">Per docenti e scuole</span>
-                <h3>Porta UpToYou nelle tue classi terze</h3>
-                <p>Account di classe gestiti dal docente per i ragazzi sotto i 14 anni: nessuna password per gli alunni e nessun dato personale raccolto. Il docente abilita gli accessi e segue la classe.</p>
-            </div>
-            <a class="home-btn home-btn--ghost" href="mailto:info.uptoyou.team@gmail.com?subject=UpToYou%20per%20la%20mia%20scuola">Richiedi l'attivazione</a>
-        </div>
-    </section>
-
-        <div class="hero-card-container">
-            <a href="javascript:void(0)" class="card-custom card-test" onclick="showTest()" style="width: 100%; max-width: 500px;">
-                <span class="card-emoji" style="font-size: 4rem;">🧭</span>
-                <div>
-                    <h3>Non sai cosa scegliere?</h3>
-                    <p>Mettiti alla prova con il nostro test attitudinale avanzato per scoprire i tuoi talenti nascosti e trovare la scuola su misura per te.</p>
-                </div>
-                <div class="card-btn-action">Fai il Test Ora</div>
-            </a>
-        </div>
+        <ul class="trust-row">
+            <li>Recensioni controllate prima della pubblicazione</li>
+            <li>Mai nomi di docenti o di studenti</li>
+            <li>Le scuole possono rispondere, non cancellare</li>
+        </ul>
     </section>
 
   <section class="search-section" id="cerca">
-        <h1 style="color: #ff00ff; margin-bottom: 20px;">Cerca la tua scuola</h1>
+        <h2 class="search-title">Cerca la tua scuola</h2>
+        <p class="search-sub">Per nome o per comune. Ogni scuola ha la sua pagina con recensioni, foto e risposte della scuola.</p>
         
         <div class="search-box">
-            <input type="text" id="inputRicerca" placeholder="Scrivi il nome o il comune della scuola..." autocomplete="off">
-            <span class="lente">🔍</span>
+            <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="inputRicerca" placeholder="Nome della scuola o comune…" autocomplete="off" aria-label="Cerca una scuola per nome o comune" aria-controls="tendina">
             <div id="tendina"></div>
         </div>
-        <div id="debug">Scrivi almeno 2 lettere del nome o del comune.</div>
-        <small style="color: #777; margin-top: 10px; font-size: 0.85rem; display: none;">* Scrivi il nome della scuola e clicca sulla lente per cercare.</small>
+        <div id="debug" aria-live="polite"></div>
 
-        <!-- CONTENITORE PULSANTI (FILTRI + SCUOLA MANCANTE) -->
-        <div style="display: flex; gap: 15px; margin-top: 25px; flex-wrap: wrap; justify-content: center;">
-            <button id="btn-apri-filtri" onclick="toggleFiltri()" style="background: transparent; border: 2px solid #ff00ff; color: #ff00ff; padding: 12px 25px; border-radius: 20px; font-size: 1rem; cursor: pointer; font-family: 'Poppins', sans-serif; transition: 0.3s; font-weight: 600;">
-                Fai la ricerca per filtri ⚙️
-            </button>
-            <button id="btn-scuola-mancante" class="btn-mancante" onclick="toggleScuolaMancante()">
-                Scuola Mancante ⚠️
-            </button>
+        <div class="search-tools">
+            <button type="button" class="chip" id="btn-apri-filtri" aria-expanded="false" aria-controls="container-filtri" onclick="toggleFiltri()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> Cerca per zona</button>
+            <button type="button" class="chip chip--quiet" id="btn-scuola-mancante" aria-expanded="false" aria-controls="container-scuola-mancante" onclick="toggleScuolaMancante()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> Non trovi la scuola?</button>
         </div>
 
-        <!-- IFRAME FILTRI -->
-        <div id="container-filtri" style="display: none; width: 100%; max-width: 900px; margin-top: 30px; height: 500px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 0, 255, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-            <iframe src="filtri.html" width="100%" height="100%" frameborder="0"></iframe>
+        <div id="container-filtri" class="search-panel" hidden>
+            <div class="zone-selects">
+                <label class="zsel"><span>Regione</span><select id="regioneSelect"><option value="">Scegli la regione</option></select></label>
+                <label class="zsel"><span>Provincia</span><select id="provinciaSelect" disabled><option value="">Scegli la provincia</option></select></label>
+                <label class="zsel"><span>Comune</span><select id="comuneSelect" disabled><option value="">Tutti i comuni</option></select></label>
+            </div>
+            <p class="zone-status" id="zone-status" aria-live="polite">Scegli regione e provincia per vedere le scuole.</p>
+            <div class="zone-results" id="zone-results"></div>
         </div>
 
-        <!-- FORUM SCUOLA MANCANTE -->
-        <div id="container-scuola-mancante" style="display: none; width: 100%; max-width: 600px; margin-top: 30px; background: rgba(22, 22, 22, 0.8); padding: 30px; border-radius: 20px; border: 1px solid rgba(255, 77, 77, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: left; backdrop-filter: blur(10px);">
-            <h3 style="color: #ff4d4d; margin-bottom: 10px; text-align: center;">Non trovi la tua scuola?</h3>
-            <p style="color: #ccc; font-size: 0.9rem; margin-bottom: 25px; text-align: center;">Aiutaci a migliorare il database di UpToYou. Inviaci i dati e noi la aggiungeremo!</p>
-            
+        <div id="container-scuola-mancante" class="search-panel search-panel--narrow" hidden>
+            <h3>Non trovi la tua scuola?</h3>
+            <p class="panel-sub">Mandaci i dati e la aggiungiamo. Si apre la tua app di posta con il messaggio già pronto.</p>
             <form id="form-scuola-mancante" onsubmit="inviaSegnalazioneScuola(event)">
-                <div style="margin-bottom: 15px;">
-                    <label style="color: white; font-size: 0.9rem;">Nome Scuola *</label>
-                    <input type="text" id="sm-nome" class="form-scuola-input" required placeholder="Es. Liceo Scientifico Galilei">
+                <div class="sm-grid">
+                    <label class="sm-field sm-wide"><span>Nome della scuola</span><input type="text" id="sm-nome" class="form-scuola-input" required placeholder="Es. Liceo scientifico Galilei"></label>
+                    <label class="sm-field"><span>Comune</span><input type="text" id="sm-comune" class="form-scuola-input" required placeholder="Es. Tivoli"></label>
+                    <label class="sm-field"><span>Provincia</span><input type="text" id="sm-provincia" class="form-scuola-input" required placeholder="Es. Roma"></label>
+                    <label class="sm-field sm-wide"><span>Regione</span><input type="text" id="sm-regione" class="form-scuola-input" required placeholder="Es. Lazio"></label>
                 </div>
-                <div style="margin-bottom: 15px;">
-                    <label style="color: white; font-size: 0.9rem;">Regione *</label>
-                    <input type="text" id="sm-regione" class="form-scuola-input" required placeholder="Es. Lazio">
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <label style="color: white; font-size: 0.9rem;">Provincia *</label>
-                    <input type="text" id="sm-provincia" class="form-scuola-input" required placeholder="Es. Roma">
-                </div>
-                <div style="margin-bottom: 25px;">
-                    <label style="color: white; font-size: 0.9rem;">Comune *</label>
-                    <input type="text" id="sm-comune" class="form-scuola-input" required placeholder="Es. Tivoli">
-                </div>
-                <button type="submit" style="width: 100%; background: #ff4d4d; color: white; border: none; padding: 15px; border-radius: 12px; font-size: 1.1rem; cursor: pointer; font-weight: bold; transition: 0.3s;">
-                    Invia Segnalazione 🚀
-                </button>
+                <button type="submit" class="home-btn home-btn--primary sm-submit">Invia la segnalazione</button>
             </form>
         </div>
     </section>
@@ -857,10 +910,10 @@
             <a href="guidato.html" class="card-custom card-zona">
                 <span class="card-emoji">📍</span>
                 <div>
-                    <h3>Macro Indirizzi di Studio</h3>
+                    <h3>Licei, tecnici e professionali</h3>
                     <p>Esplora nel dettaglio l'offerta formativa italiana: scopri le differenze tra Licei, Istituti Tecnici e Professionali per capire quale percorso si adatta meglio ai tuoi obiettivi.</p>
                 </div>
-                <div class="card-btn-action">Cerca Scuole</div>
+                <div class="card-btn-action">Esplora</div>
             </a>
 
             <a href="libri.html" class="card-custom card-lezioni">
@@ -890,14 +943,26 @@
         <iframe src="test.html" width="100%" height="750px" frameborder="0"></iframe>
     </section>
 
+    <section class="schools-band" aria-label="Per le scuole">
+        <div>
+            <h2>Lavori in una scuola?</h2>
+            <p>Richiedi il profilo verificato: risposte alle recensioni e foto ufficiali, gratis.</p>
+        </div>
+        <a class="home-btn home-btn--ghost" href="per-le-scuole.html">Per le scuole</a>
+    </section>
+
+
     <section id="about" class="about-section">
         <h2>Chi Siamo?</h2>
         <p class="about-desc">
-            Siamo un team di educatori e tutor dedicati ad aiutare ogni studente a trovare la propria strada. 
-            Crediamo che la scelta della scuola sia il primo passo verso la felicità professionale.
+            Siamo un piccolo team nato da un progetto scolastico di imprenditorialità: vogliamo aiutare ogni studente a trovare la propria strada.
+            Crediamo che la scelta della scuola sia il primo passo verso un futuro che ti somigli.
         </p>
         <div class="video-container">
-            <iframe id="ytPlayer" src="https://www.youtube-nocookie.com/embed/moaY0MqJ0_M?rel=0" allowfullscreen></iframe>
+            <button type="button" class="yt-facade" id="ytFacade" aria-label="Riproduci il video di presentazione (si apre il lettore di YouTube)">
+                <span class="yt-play" aria-hidden="true">▶</span>
+                <span class="yt-note">Premi play per caricare il video da YouTube (modalità privacy avanzata)</span>
+            </button>
         </div>
 		<div class="story-btn-container">
     <a href="storia.html" class="slide-story-btn">La nostra storia</a>
@@ -905,194 +970,197 @@
     </section>
 
         <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <div class="logo">UP<span>TOYOU</span></div>
-                <p>Orientamento scolastico e professionale per le nuove generazioni.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Link Utili</h4>
-                <ul>
-                    <li><a href="guidato.html">Orientamento Guidato</a></li>
-                    <li><a href="rapido.html">Orientamento Rapido</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Supporto</h4>
-                <ul>
-                    <li>Privacy Policy</li>
-                    <li>Termini di Servizio</li>
-                    <li><a href="contact.html">Contattaci</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Contatti</h4>
-                <ul>
-                    <li>Email: info.uptoyou.team@gmail.com</li>
-                    <li>Toscana, Italia</li>
-                </ul>
-            </div>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo">UP<span>TOYOU</span></div>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Up to You. Tutti i diritti riservati.</p>
+        <div class="footer-col">
+            <h4>Orientamento</h4>
+            <ul>
+                <li><a href="test.html">Test di orientamento</a></li>
+                <li><a href="guidato.html">Orientamento guidato</a></li>
+                <li><a href="rapido.html">Orientamento rapido</a></li>
+            </ul>
         </div>
-    </footer>
-
-    <div id="ai-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 10000; font-family: sans-serif;">
-        <button id="ai-open-btn" style="background: #8e44ad; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; cursor: pointer; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">🧠</button>
-
-        <div id="ai-window" style="display: none; width: 300px; height: 400px; background: white; border: 1px solid #ddd; border-radius: 15px; flex-direction: column; box-shadow: 0 5px 20px rgba(0,0,0,0.2); position: absolute; bottom: 80px; right: 0; overflow: hidden;">
-            <div style="background: #8e44ad; color: white; padding: 15px; font-weight: bold;">UpToYou Mentor AI</div>
-            <div id="ai-messages" style="flex: 1; padding: 10px; overflow-y: auto; font-size: 14px; color: #333; max-height: 280px; background: #fdfdfd;">
-                <p>Ciao! Sono il tuo orientatore. Cosa ti incuriosisce o ti fa venire dubbi sulla scelta della scuola?</p>
-            </div>
-            <div style="padding: 10px; border-top: 1px solid #eee; display: flex; background: white;">
-                <input type="text" id="ai-input" placeholder="Scrivi qui..." style="flex: 1; border: 1px solid #ddd; border-radius: 5px; padding: 8px; color: black; outline: none;">
-                <button id="ai-send" style="margin-left: 5px; background: #8e44ad; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer;">Invia</button>
-            </div>
+        <div class="footer-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="storia.html">La nostra storia</a></li>
+                <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="termini.html">Termini di servizio</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contatti</h4>
+            <ul>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
+            </ul>
         </div>
     </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 UpToYou</p>
+    </div>
+</footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
     <script>
         // Configurazione Supabase
-        const SB_URL = 'https://ccvaevbvnqkfgoarutwx.supabase.co';
-        const SB_KEY = 'sb_publishable_uXuSLaEAjNJwWJVJ3ywSDw_SB6YbMMo';
-        const supabaseClient = supabase.createClient(SB_URL, SB_KEY);
 
-        // Ricerca Scuole
+        // Ricerca scuole
         const input = document.getElementById('inputRicerca');
         const tendina = document.getElementById('tendina');
         const debug = document.getElementById('debug');
+        const $id = (x) => document.getElementById(x);
+        // caratteri con significato speciale nei filtri PostgREST
+        const cleanQuery = (v) => v.replace(/[,()*%\\"]/g, ' ').replace(/\s+/g, ' ').trim();
+        let searchTimer = null, searchSeq = 0;
 
+        async function runSearch() {
+            const val = cleanQuery(input.value);
+            if (val.length < 2) {
+                tendina.style.display = 'none';
+                debug.textContent = val.length ? 'Scrivi almeno 2 lettere.' : '';
+                return;
+            }
+            const seq = ++searchSeq;
+            debug.textContent = '';
+            try {
+                const { data, error } = await supabaseClient
+                    .from('schools')
+                    .select('id, DENOMINAZIONESCUOLA, DESCRIZIONECOMUNE, PROVINCIA')
+                    .or(`DENOMINAZIONESCUOLA.ilike.%${val}%,DESCRIZIONECOMUNE.ilike.%${val}%`)
+                    .limit(10);
+                if (seq !== searchSeq) return;   // è arrivata una ricerca più recente
+                if (error) throw error;
+                tendina.innerHTML = data.length
+                    ? data.map(s => `<button type="button" class="item-scuola" onclick="vaiAllaScuola(${UTY.jsArg(s.id)})">
+                            <strong>${UTY.esc(s.DENOMINAZIONESCUOLA)}</strong>
+                            <small>${UTY.esc(s.DESCRIZIONECOMUNE || '')}${s.PROVINCIA ? ' · ' + UTY.esc(s.PROVINCIA) : ''}</small>
+                        </button>`).join('')
+                    : '<div class="item-empty">Nessuna scuola trovata. <button type="button" class="link-btn" onclick="toggleScuolaMancante(true)">Segnalacela</button></div>';
+                tendina.style.display = 'block';
+            } catch (e) {
+                debug.textContent = 'Ricerca non disponibile in questo momento. Riprova tra poco.';
+            }
+        }
         if (input) {
-            input.addEventListener('input', async () => {
-                const val = input.value.trim();
-                
-                if (val.length < 2) {
-                    tendina.style.display = 'none';
-                    debug.innerText = "Scrivi almeno 2 lettere...";
-                    return;
-                }
-                
-                debug.innerText = "Cerco: " + val + "...";
-                
-                try {
-                    const { data: schools, error } = await supabaseClient
-                        .from('schools')
-                        .select('id, DENOMINAZIONESCUOLA, DESCRIZIONECOMUNE')
-                        .or(`DENOMINAZIONESCUOLA.ilike.%${val}%,DESCRIZIONECOMUNE.ilike.%${val}%`)
-                        .limit(10);
+            input.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 220); });
+            input.addEventListener('keydown', (e) => { if (e.key === 'Escape') tendina.style.display = 'none'; });
+        }
 
-                    if (error) { 
-                        debug.innerText = "Ricerca non disponibile, riprova tra poco."; 
-                        return; 
-                    }
+        // --- Pannelli: ricerca per zona e scuola mancante ---
+        function setPanel(btnId, panelId, open) {
+            const b = $id(btnId), p = $id(panelId);
+            if (!b || !p) return;
+            p.hidden = !open;
+            b.classList.toggle('is-open', open);
+            b.setAttribute('aria-expanded', String(open));
+        }
+        function toggleFiltri(force) {
+            const open = typeof force === 'boolean' ? force : $id('container-filtri').hidden;
+            setPanel('btn-scuola-mancante', 'container-scuola-mancante', false);
+            setPanel('btn-apri-filtri', 'container-filtri', open);
+            if (open) initZone();
+        }
+        function toggleScuolaMancante(force) {
+            const open = typeof force === 'boolean' ? force : $id('container-scuola-mancante').hidden;
+            setPanel('btn-apri-filtri', 'container-filtri', false);
+            setPanel('btn-scuola-mancante', 'container-scuola-mancante', open);
+            if (tendina) tendina.style.display = 'none';
+            if (open) { $id('container-scuola-mancante').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); $id('sm-nome').focus({ preventScroll: true }); }
+        }
 
-                    if (schools && schools.length > 0) {
-                        debug.innerText = "Trovate " + schools.length + " scuole";
-                        tendina.innerHTML = schools.map(s => `
-                            <div class="item-scuola" onclick="vaiAllaScuola('${s.id}')">
-                                <strong>${s.DENOMINAZIONESCUOLA}</strong>
-                                <small>📍 ${s.DESCRIZIONECOMUNE}</small>
-                            </div>
-                        `).join('');
-                        tendina.style.display = 'block';
-                    } else {
-                        debug.innerText = "Nessun risultato.";
-                        tendina.innerHTML = '<div style="padding:15px; color:#666;">Nessuna scuola trovata</div>';
-                        tendina.style.display = 'block';
-                    }
-                } catch (e) {
-                    debug.innerText = "Errore di connessione.";
-                    console.error(e);
-                }
+        const ZONE = {
+            "ABRUZZO": ["CHIETI", "L'AQUILA", "PESCARA", "TERAMO"],
+            "BASILICATA": ["MATERA", "POTENZA"],
+            "CALABRIA": ["CATANZARO", "COSENZA", "CROTONE", "REGGIO CALABRIA", "VIBO VALENTIA"],
+            "CAMPANIA": ["AVELLINO", "BENEVENTO", "CASERTA", "NAPOLI", "SALERNO"],
+            "EMILIA-ROMAGNA": ["BOLOGNA", "FERRARA", "FORLI' CESENA", "MODENA", "PARMA", "PIACENZA", "RAVENNA", "REGGIO EMILIA", "RIMINI"],
+            "FRIULI-VENEZIA GIULIA": ["GORIZIA", "PORDENONE", "TRIESTE", "UDINE"],
+            "LAZIO": ["FROSINONE", "LATINA", "RIETI", "ROMA", "VITERBO"],
+            "LIGURIA": ["GENOVA", "IMPERIA", "LA SPEZIA", "SAVONA"],
+            "LOMBARDIA": ["BERGAMO", "BRESCIA", "COMO", "CREMONA", "LECCO", "LODI", "MANTOVA", "MILANO", "MONZA E DELLA BRIANZA", "PAVIA", "SONDRIO", "VARESE"],
+            "MARCHE": ["ANCONA", "ASCOLI PICENO", "FERMO", "MACERATA", "PESARO E URBINO"],
+            "MOLISE": ["CAMPOBASSO", "ISERNIA"],
+            "PIEMONTE": ["ALESSANDRIA", "ASTI", "BIELLA", "CUNEO", "NOVARA", "TORINO", "VERBANO-CUSIO-OSSOLA", "VERCELLI"],
+            "PUGLIA": ["BARI", "BARLETTA-ANDRIA-TRANI", "BRINDISI", "FOGGIA", "LECCE", "TARANTO"],
+            "SARDEGNA": ["CAGLIARI", "NUORO", "ORISTANO", "SASSARI", "SUD SARDEGNA"],
+            "SICILIA": ["AGRIGENTO", "CALTANISSETTA", "CATANIA", "ENNA", "MESSINA", "PALERMO", "RAGUSA", "SIRACUSA", "TRAPANI"],
+            "TOSCANA": ["AREZZO", "FIRENZE", "GROSSETO", "LIVORNO", "LUCCA", "MASSA CARRARA", "PISA", "PISTOIA", "PRATO", "SIENA"],
+            "TRENTINO-ALTO ADIGE": ["BOLZANO", "TRENTO"],
+            "UMBRIA": ["PERUGIA", "TERNI"],
+            "VALLE D'AOSTA": ["AOSTA"],
+            "VENETO": ["BELLUNO", "PADOVA", "ROVIGO", "TREVISO", "VENEZIA", "VERONA", "VICENZA"]
+        };
+        const nice = (t) => String(t || '').toLowerCase().replace(/(^|[\s'(-])([a-zà-ù])/g, (m, a, b) => a + b.toUpperCase());
+        let zoneReady = false;
+        function initZone() {
+            if (zoneReady) return; zoneReady = true;
+            const reg = $id('regioneSelect'), prov = $id('provinciaSelect'), com = $id('comuneSelect');
+            Object.keys(ZONE).sort().forEach(r => reg.add(new Option(nice(r), r)));
+            reg.addEventListener('change', () => {
+                prov.innerHTML = '<option value="">Scegli la provincia</option>';
+                com.innerHTML = '<option value="">Tutti i comuni</option>';
+                prov.disabled = !reg.value; com.disabled = true;
+                $id('zone-results').innerHTML = '';
+                $id('zone-status').textContent = reg.value ? 'Ora scegli la provincia.' : 'Scegli regione e provincia per vedere le scuole.';
+                if (reg.value) ZONE[reg.value].slice().sort().forEach(p => prov.add(new Option(nice(p), p)));
             });
+            prov.addEventListener('change', async () => {
+                com.innerHTML = '<option value="">Tutti i comuni</option>'; com.disabled = true;
+                $id('zone-results').innerHTML = '';
+                if (!prov.value) { $id('zone-status').textContent = 'Ora scegli la provincia.'; return; }
+                try {
+                    const { data, error } = await supabaseClient.from('schools').select('DESCRIZIONECOMUNE').eq('PROVINCIA', prov.value).order('DESCRIZIONECOMUNE');
+                    if (error) throw error;
+                    [...new Set(data.map(x => x.DESCRIZIONECOMUNE))].forEach(c => com.add(new Option(nice(c), c)));
+                    com.disabled = false;
+                } catch (e) { /* senza comuni si può comunque cercare per provincia */ }
+                zoneSearch();
+            });
+            com.addEventListener('change', zoneSearch);
         }
-
-        // --- GESTIONE SCHEDE FILTRI E MANCANTE ---
-        function toggleFiltri() {
-            const containerFiltri = document.getElementById('container-filtri');
-            const btnFiltri = document.getElementById('btn-apri-filtri');
-            const containerMancante = document.getElementById('container-scuola-mancante');
-            const btnMancante = document.getElementById('btn-scuola-mancante');
-
-            // Chiudi "Scuola Mancante" se è aperta
-            if (containerMancante.style.display === 'block') {
-                containerMancante.style.display = 'none';
-                btnMancante.innerHTML = 'Scuola Mancante ⚠️';
-                btnMancante.style.background = 'transparent';
-                btnMancante.style.color = '#ff4d4d';
-            }
-
-            if (containerFiltri.style.display === 'none') {
-                containerFiltri.style.display = 'block';
-                btnFiltri.innerHTML = 'Chiudi filtri ❌';
-                btnFiltri.style.background = '#ff00ff';
-                btnFiltri.style.color = '#fff';
-            } else {
-                containerFiltri.style.display = 'none';
-                btnFiltri.innerHTML = 'Fai la ricerca per filtri ⚙️';
-                btnFiltri.style.background = 'transparent';
-                btnFiltri.style.color = '#ff00ff';
-            }
-        }
-
-        function toggleScuolaMancante() {
-            const containerMancante = document.getElementById('container-scuola-mancante');
-            const btnMancante = document.getElementById('btn-scuola-mancante');
-            const containerFiltri = document.getElementById('container-filtri');
-            const btnFiltri = document.getElementById('btn-apri-filtri');
-
-            // Chiudi "Filtri" se sono aperti
-            if (containerFiltri.style.display === 'block') {
-                containerFiltri.style.display = 'none';
-                btnFiltri.innerHTML = 'Fai la ricerca per filtri ⚙️';
-                btnFiltri.style.background = 'transparent';
-                btnFiltri.style.color = '#ff00ff';
-            }
-
-            if (containerMancante.style.display === 'none') {
-                containerMancante.style.display = 'block';
-                btnMancante.innerHTML = 'Chiudi Segnalazione ❌';
-                btnMancante.style.background = '#ff4d4d';
-                btnMancante.style.color = '#fff';
-            } else {
-                containerMancante.style.display = 'none';
-                btnMancante.innerHTML = 'Scuola Mancante ⚠️';
-                btnMancante.style.background = 'transparent';
-                btnMancante.style.color = '#ff4d4d';
+        let zoneSeq = 0;
+        async function zoneSearch() {
+            const prov = $id('provinciaSelect').value, com = $id('comuneSelect').value;
+            const out = $id('zone-results'), st = $id('zone-status');
+            if (!prov) return;
+            const seq = ++zoneSeq;
+            st.textContent = 'Cerco le scuole…'; out.innerHTML = '';
+            try {
+                let q = supabaseClient.from('schools').select('id, DENOMINAZIONESCUOLA, DESCRIZIONECOMUNE, INDIRIZZOSCUOLA').eq('PROVINCIA', prov);
+                if (com) q = q.eq('DESCRIZIONECOMUNE', com);
+                const { data, error } = await q.order('DENOMINAZIONESCUOLA');
+                if (seq !== zoneSeq) return;
+                if (error) throw error;
+                const where = com ? nice(com) : 'provincia di ' + nice(prov);
+                st.textContent = data.length ? data.length + (data.length === 1 ? ' scuola' : ' scuole') + ' · ' + where : 'Nessuna scuola trovata · ' + where;
+                out.innerHTML = data.map(s => `<button type="button" class="zone-card" onclick="vaiAllaScuola(${UTY.jsArg(s.id)})">
+                        <strong>${UTY.esc(s.DENOMINAZIONESCUOLA)}</strong>
+                        <small>${UTY.esc(nice(s.DESCRIZIONECOMUNE))}${s.INDIRIZZOSCUOLA ? ' · ' + UTY.esc(nice(s.INDIRIZZOSCUOLA)) : ''}</small>
+                    </button>`).join('');
+            } catch (e) {
+                st.textContent = 'Ricerca non disponibile in questo momento. Riprova tra poco.';
             }
         }
 
         function inviaSegnalazioneScuola(event) {
-            event.preventDefault(); // Evita il ricaricamento della pagina
-            
-            const nome = document.getElementById('sm-nome').value;
-            const regione = document.getElementById('sm-regione').value;
-            const provincia = document.getElementById('sm-provincia').value;
-            const comune = document.getElementById('sm-comune').value;
-
-            // Formatta oggetto e corpo della mail
-            const subject = encodeURIComponent("Segnalazione Scuola Mancante - UpToYou");
+            event.preventDefault();
+            const v = (id) => document.getElementById(id).value.trim();
+            const subject = encodeURIComponent('Segnalazione scuola mancante - UpToYou');
             const body = encodeURIComponent(
-                "Ciao Team UpToYou,\n\n" +
-                "Vi segnalo una scuola mancante nel database. Ecco i dati da inserire:\n\n" +
-                "- Nome Scuola: " + nome + "\n" +
-                "- Regione: " + regione + "\n" +
-                "- Provincia: " + provincia + "\n" +
-                "- Comune: " + comune + "\n\n" +
-                "Grazie!"
-            );
-
-            // Apre l'app di posta (Gmail, Apple Mail, ecc.) precompilata
+                'Ciao team UpToYou,\n\nvi segnalo una scuola che manca nel database:\n\n' +
+                '- Nome della scuola: ' + v('sm-nome') + '\n' +
+                '- Comune: ' + v('sm-comune') + '\n' +
+                '- Provincia: ' + v('sm-provincia') + '\n' +
+                '- Regione: ' + v('sm-regione') + '\n\nGrazie!');
             window.location.href = `mailto:info.uptoyou.team@gmail.com?subject=${subject}&body=${body}`;
-            
-            // Svuota il modulo e chiude la finestra dopo 1 secondo per pulizia
-            setTimeout(() => {
-                document.getElementById('form-scuola-mancante').reset();
-                toggleScuolaMancante();
-            }, 1000);
+            setTimeout(() => { document.getElementById('form-scuola-mancante').reset(); toggleScuolaMancante(false); }, 1000);
         }
 
         function vaiAllaScuola(id) { window.location.href = `scuola.html?id=${id}`; }
@@ -1117,176 +1185,8 @@
             document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
         }
 
-       // --- LOGICA AI MENTOR INTEGRATA ---
-const aiBtn = document.getElementById('ai-open-btn');
-const aiWindow = document.getElementById('ai-window');
-const aiMessages = document.getElementById('ai-messages');
-const aiInput = document.getElementById('ai-input');
-const aiSend = document.getElementById('ai-send');
-
 // Toggle apertura/chiusura finestra
-if(aiBtn && aiWindow) {
-    aiBtn.addEventListener('click', () => {
-        aiWindow.style.display = aiWindow.style.display === 'none' ? 'flex' : 'none';
-    });
-}
-
 // Funzione per inviare il messaggio
-async function sendAiMessage() {
-    const text = aiInput.value.trim();
-    if (!text) return;
-
-    appendAiMessage(text, 'user');
-    aiInput.value = "";
-
-    try {
-        const { data, error } = await supabaseClient.functions.invoke('AI-api', {
-            body: { message: text }
-        });
-
-        if (error) throw error;
-
-        if (data.candidates && data.candidates[0].content) {
-            const aiText = data.candidates[0].content.parts[0].text;
-            appendAiMessage(aiText, 'ai');
-        } else {
-            appendAiMessage("Scusa, ho avuto un problema tecnico. Riprova più tardi.", 'ai');
-        }
-    } catch (error) {
-        console.error("Errore AI:", error);
-        appendAiMessage("Errore di connessione con il Mentor.", 'ai');
-    }
-}
-
-// Funzione per visualizzare i messaggi nel widget
-function appendAiMessage(text, side) {
-    const p = document.createElement('p');
-    p.style.marginBottom = "10px";
-    p.style.padding = "8px";
-    p.style.borderRadius = "8px";
-    
-    if (side === 'user') {
-        p.style.background = "#e1bee7";
-        p.style.marginLeft = "20px";
-        p.style.color = "#000";
-        p.innerHTML = `<strong>Tu:</strong> ${text}`;
-    } else {
-        p.style.background = "#f0f0f0";
-        p.style.marginRight = "20px";
-        p.style.color = "#333";
-        p.innerHTML = `<strong>Mentor:</strong> ${text}`;
-    }
-    
-    aiMessages.appendChild(p);
-    aiMessages.scrollTop = aiMessages.scrollHeight;
-}
-
-// Listener per invio (Click o Tasto Invio)
-if(aiSend) aiSend.addEventListener('click', sendAiMessage);
-if(aiInput) aiInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') sendAiMessage();
-});
-
-// 3. LOGICA NAVBAR & AUTENTICAZIONE
-window.SB_URL = 'https://ccvaevbvnqkfgoarutwx.supabase.co';
-window.SB_KEY = 'sb_publishable_uXuSLaEAjNJwWJVJ3ywSDw_SB6YbMMo';
-window.supabaseClient = supabase.createClient(SB_URL, SB_KEY);
-
-async function updateNavbar(session) {
-    const authContainer = document.getElementById('auth-nav-item');
-    if (!authContainer) return;
-
-    if (session) {
-        const user = session.user;
-        const displayName = user.user_metadata?.full_name || user.email.split('@')[0];
-        
-        authContainer.className = "user-menu-wrapper";
-        authContainer.innerHTML = `
-            <div class="user-welcome-box">
-                Benvenuto, <span>${displayName}</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </div>
-            <ul class="user-dropdown-menu">
-                <li>
-                    <a href="profilo.html">
-                        <svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        Il mio Profilo
-                    </a>
-                </li>
-                <li>
-                    <a href="settings.html">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                        Impostazioni
-                    </a>
-                </li>
-                <div class="menu-divider"></div>
-                <li>
-                    <a onclick="handleLogout()" class="btn-logout-item">
-                        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                        Logout
-                    </a>
-                </li>
-            </ul>
-        `;
-    } else {
-            authContainer.className = "nav-auth-buttons";
-            authContainer.innerHTML = `
-                <a href="login.html" class="nav-box btn-login">Accedi</a>
-                <a href="register.html" class="nav-box btn-register">Registrati</a>
-            `;
-        }
-    }
-
-    // Funzione per il Logout
-    async function handleLogout() {
-        const { error } = await supabaseClient.auth.signOut();
-        if (error) {
-            alert("Errore durante il logout: " + error.message);
-        } else {
-            window.location.reload();
-        }
-    }
-
-    supabaseClient.auth.onAuthStateChange((event, session) => {
-        console.log("Auth Event:", event);
-        updateNavbar(session);
-    });
-
-    window.addEventListener('DOMContentLoaded', async () => {
-        const { data: { session } } = await supabaseClient.auth.getSession();
-        updateNavbar(session);
-    });
-
-const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-const navLinksContainer = document.getElementById('nav-links-container');
-
-if (mobileMenuBtn && navLinksContainer) {
-    mobileMenuBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        mobileMenuBtn.classList.toggle('active');
-        navLinksContainer.classList.toggle('active');
-    });
-
-    document.addEventListener('click', (e) => {
-        if (navLinksContainer.classList.contains('active') && 
-            !navLinksContainer.contains(e.target) && 
-            !mobileMenuBtn.contains(e.target)) {
-            
-            mobileMenuBtn.classList.remove('active');
-            navLinksContainer.classList.remove('active');
-        }
-    });
-} 
-
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./service-worker.js')
-        .then(reg => console.log('Web App configurata in locale con successo!', reg))
-        .catch(err => console.error('Errore di configurazione locale:', err));
-    });
-  }
-
-
 let currentSlideIndex = 0;
     const slides = document.querySelectorAll('.carousel-bg');
     const dots = document.querySelectorAll('.carousel-dot');
@@ -1330,6 +1230,21 @@ let currentSlideIndex = 0;
         }
     });
 
-   </script>
+   
+    // Video caricato solo su richiesta: nessuna connessione a YouTube finché non si preme play
+    (function () {
+        var f = document.getElementById('ytFacade');
+        if (!f) return;
+        f.addEventListener('click', function () {
+            var ifr = document.createElement('iframe');
+            ifr.id = 'ytPlayer';
+            ifr.src = 'https://www.youtube-nocookie.com/embed/moaY0MqJ0_M?rel=0&autoplay=1';
+            ifr.title = 'Video di presentazione di UpToYou';
+            ifr.allow = 'autoplay; encrypted-media; picture-in-picture';
+            ifr.allowFullscreen = true;
+            f.replaceWith(ifr);
+        });
+    })();
+</script>
 </body>
 </html>

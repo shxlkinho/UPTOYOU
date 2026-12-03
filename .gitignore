@@ -1,0 +1,5 @@
+# Cartelle locali del refactor: non pubblicarle su GitHub Pages
+_backup_originale_*/
+_to_delete/
+.DS_Store
+Thumbs.db

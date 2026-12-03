@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impostazioni - Up to You</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
     <style>
         .settings-grid {
             max-width: 900px;
@@ -131,12 +132,25 @@
             margin-bottom: 10px;
             display: none;
         }
+        .settings-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 22px; margin-bottom: 16px; }
+        .set-field { display: block; font-size: 0.9rem; color: #e5e5e5; margin-bottom: 16px; }
+        .set-field input, .set-field select { display: block; width: 100%; margin-top: 6px; padding: 12px 13px; background: rgba(255,255,255,0.03); color: #fff; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; font: 400 0.95rem 'Poppins', sans-serif; }
+        .set-field select option, .set-field select optgroup { background: #111; }
+        .set-field input:focus, .set-field select:focus { outline: none; border-color: var(--accent); box-shadow: var(--focus-ring); }
+        .set-field small { display: block; color: var(--text-dim); font-size: 0.78rem; margin-top: 5px; }
+        .set-msg { font-size: 0.86rem; margin-top: 10px; min-height: 1em; }
+        .btn-delete-minimal[disabled] { opacity: .4; cursor: not-allowed; }
     </style>
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js" defer></script>
 </head>
 <body class="auth-page">
     <header>
         <nav class="navbar">
-            <div class="logo">UP<span>TOYOU</span></div>
+            <div class="logo"><a href="index.html" style="color:inherit;text-decoration:none">UP<span>TOYOU</span></a></div>
             <button class="hamburger-toggle" id="mobile-menu-btn" aria-label="Apri menu">
     <span></span>
     <span></span>
@@ -150,185 +164,166 @@
         </nav>
     </header>
 
-<main class="settings-grid">
-    <section class="settings-section">
-        <h2>Informazioni Personali</h2>
-        <div class="info-container">
-            <!-- Box Nome -->
-            <div class="info-box">
-                <span class="info-label">Nome Completo</span>
-                <span id="display-name" class="info-value">Caricamento...</span>
-                <input type="text" id="edit-name-input" class="quick-edit-input" style="display:none;">
-                <a class="edit-link" onclick="toggleEdit('name')">Modifica nome</a>
+<main class="settings-grid" id="main">
+    <h1 style="font-size:2rem;margin-bottom:30px">Impostazioni</h1>
+
+    <section class="settings-section" aria-labelledby="s-profilo">
+        <h2 id="s-profilo">Profilo</h2>
+        <form id="profile-form" class="settings-card" novalidate>
+            <label class="set-field">Nickname
+                <input type="text" id="set-name" maxlength="30" autocomplete="nickname" placeholder="Es. giulia_08">
+                <small>Non usare nome e cognome.</small></label>
+            <label class="set-field">Che scuola frequenti?
+                <select id="set-percorso"><option value="">Preferisco non dirlo</option><optgroup label="Scuola media"><option value="Scuola media">Scuola media</option></optgroup><optgroup label="Licei"><option value="Liceo Artistico">Liceo Artistico</option><option value="Liceo Classico">Liceo Classico</option><option value="Liceo Economico Sociale">Liceo Economico Sociale</option><option value="Liceo Linguistico">Liceo Linguistico</option><option value="Liceo Musicale">Liceo Musicale</option><option value="Liceo Scientifico">Liceo Scientifico</option><option value="Liceo Scienze Applicate">Liceo Scienze Applicate</option><option value="Liceo Scienze Umane">Liceo Scienze Umane</option><option value="Liceo Sportivo">Liceo Sportivo</option></optgroup><optgroup label="Istituti tecnici"><option value="Tecnico AFM">Tecnico AFM</option><option value="Tecnico Agraria">Tecnico Agraria</option><option value="Tecnico Chimica">Tecnico Chimica</option><option value="Tecnico Costruzioni Ambiente Territorio">Tecnico Costruzioni Ambiente Territorio</option><option value="Tecnico Elettronica">Tecnico Elettronica</option><option value="Tecnico Grafica">Tecnico Grafica</option><option value="Tecnico Informatica">Tecnico Informatica</option><option value="Tecnico Meccanica">Tecnico Meccanica</option><option value="Tecnico Moda">Tecnico Moda</option><option value="Tecnico Trasporti">Tecnico Trasporti</option><option value="Tecnico Turismo">Tecnico Turismo</option></optgroup><optgroup label="Istituti professionali"><option value="Professionale Agricoltura">Professionale Agricoltura</option><option value="Professionale Alberghiero">Professionale Alberghiero</option><option value="Professionale Servizi Sanitari">Professionale Servizi Sanitari</option><option value="Professionale Gestione Acque">Professionale Gestione Acque</option><option value="Professionale Made in Italy">Professionale Made in Italy</option><option value="Professionale Manutenzione">Professionale Manutenzione</option><option value="Professionale Odontotecnico">Professionale Odontotecnico</option><option value="Professionale Ottico">Professionale Ottico</option><option value="Professionale Pesca">Professionale Pesca</option><option value="Professionale Servizi Commerciali">Professionale Servizi Commerciali</option><option value="Professionale Servizi Culturali">Professionale Servizi Culturali</option></optgroup><optgroup label="Altro"><option value="Università">Università</option><option value="Lavoro">Lavoro</option><option value="Altro">Altro</option></optgroup></select></label>
+            <div class="set-field" id="birth-wrap" hidden>
+                <label for="set-birth">Anno di nascita</label>
+                <select id="set-birth"><option value="">Seleziona…</option></select>
+                <small>Serve per scrivere recensioni (minimo 14 anni). Si può impostare una sola volta.</small>
             </div>
+            <button type="submit" class="btn btn-primary-grad">Salva profilo</button>
+            <p class="set-msg" id="profile-msg" role="status"></p>
+        </form>
+    </section>
 
-            <!-- Box Email & Password -->
-            <div class="info-box">
-                <span class="info-label">Indirizzo Email</span>
-                <span id="display-email" class="info-value">Caricamento...</span>
-                
-                <!-- Link Reset Password -->
-                <a class="edit-link" onclick="togglePasswordMenu()" style="display:block; margin-top:5px; color:var(--accent-sec);">Reimposta Password</a>
-                
-                <!-- Menu Password Nascosto -->
-                <div id="password-menu" style="display:none; margin-top:15px; padding-top:15px; border-top:1px solid rgba(255,255,255,0.1);">
-                    <input type="password" id="new-pass" class="quick-edit-input" style="display:block; margin-bottom:10px;" placeholder="Nuova Password">
-                    <input type="password" id="confirm-pass" class="quick-edit-input" style="display:block;" placeholder="Conferma Nuova Password">
-                    <button class="btn-primary" style="padding:8px; font-size:0.8rem; margin-top:10px;" onclick="updatePassword()">Aggiorna Ora</button>
-                </div>
-            </div>
+    <section class="settings-section" aria-labelledby="s-accesso">
+        <h2 id="s-accesso">Accesso</h2>
+        <form id="email-form" class="settings-card" novalidate>
+            <label class="set-field">Email<input type="email" id="set-email" autocomplete="email"></label>
+            <button type="submit" class="btn">Cambia email</button>
+            <p class="set-msg" id="email-msg" role="status"></p>
+        </form>
+        <form id="password-form" class="settings-card" novalidate>
+            <label class="set-field">Nuova password<input type="password" id="set-pass" autocomplete="new-password" minlength="8"><small>Almeno 8 caratteri, con lettere e numeri.</small></label>
+            <label class="set-field">Ripeti la nuova password<input type="password" id="set-pass2" autocomplete="new-password"></label>
+            <button type="submit" class="btn">Aggiorna password</button>
+            <p class="set-msg" id="pass-msg" role="status"></p>
+        </form>
+    </section>
 
-            <!-- Box Istituto (Select invece di Input) -->
-            <div class="info-box">
-                <span class="info-label">Istituto Scolastico</span>
-                <span id="display-school" class="info-value">Caricamento...</span>
-                
-                <select id="edit-school-input" class="quick-edit-input" style="display:none; background:#111;">
-                    <!-- Opzioni copiate da register.html -->
-<optgroup label="Licei">
-        <option value="Liceo Artistico">Liceo Artistico</option>
-        <option value="Liceo Classico">Liceo Classico</option>
-        <option value="Liceo Economico Sociale">Liceo Economico Sociale</option>
-        <option value="Liceo Linguistico">Liceo Linguistico</option>
-        <option value="Liceo Musicale">Liceo Musicale</option>
-        <option value="Liceo Scientifico">Liceo Scientifico</option>
-        <option value="Liceo Scientifico - Scienze Applicate">Liceo Scienze Applicate</option>
-        <option value="Liceo Scienze Umane">Liceo Scienze Umane</option>
-        <option value="Liceo Sportivo">Liceo Sportivo</option>
-    </optgroup>
-
-    <optgroup label="Istituti Tecnici">
-        <option value="Tecnico AFM (Amministrazione Finanza Marketing)">Tecnico AFM</option>
-        <option value="Tecnico Agraria">Tecnico Agraria</option>
-        <option value="Tecnico Chimica">Tecnico Chimica</option>
-        <option value="Tecnico Costruzione Ambiente">Tecnico Costruzione Ambiente</option>
-        <option value="Tecnico Elettronica">Tecnico Elettronica</option>
-        <option value="Tecnico Grafica">Tecnico Grafica</option>
-        <option value="Tecnico Informatica">Tecnico Informatica</option>
-        <option value="Tecnico Meccanica">Tecnico Meccanica</option>
-        <option value="Tecnico Moda">Tecnico Moda</option>
-        <option value="Tecnico Trasporti">Tecnico Trasporti</option>
-        <option value="Tecnico Turismo">Tecnico Turismo</option>
-    </optgroup>
-
-    <optgroup label="Istituti Professionali">
-        <option value="Professionale Agricoltura">Professionale Agricoltura</option>
-        <option value="Professionale Alberghiero">Professionale Alberghiero</option>
-        <option value="Professionale Arti Sanitarie">Professionale Arti Sanitarie</option>
-        <option value="Professionale Gestione Acque">Professionale Gestione Acque</option>
-        <option value="Professionale Made in Italy">Professionale Made in Italy</option>
-        <option value="Professionale Manutenzione">Professionale Manutenzione</option>
-        <option value="Professionale Odontotecnico">Professionale Odontotecnico</option>
-        <option value="Professionale Ottico">Professionale Ottico</option>
-        <option value="Professionale Pesca Commerciale">Professionale Pesca Commerciale</option>
-        <option value="Professionale Servizi Commerciali">Professionale Servizi Commerciali</option>
-        <option value="Professionale Servizi Culturali">Professionale Servizi Culturali</option>
-    </optgroup>
-
-    <optgroup label="Altro">
-        <option value="Altro / Non lo so ancora">Altro / Non lo so ancora</option>
-    </optgroup>
-                </select>
-                <a class="edit-link" onclick="toggleEdit('school')">Cambia istituto</a>
-            </div>
+    <section class="settings-section" aria-labelledby="s-dati">
+        <h2 id="s-dati">I tuoi dati</h2>
+        <div class="settings-card">
+            <p style="color:var(--text-dim)">Puoi scaricare una copia dei dati collegati al tuo account (profilo, recensioni, segnalazioni). Dettagli nell'<a href="privacy.html" style="color:var(--accent)">Informativa privacy</a>.</p>
+            <button type="button" class="btn" id="export-btn">Scarica i miei dati (JSON)</button>
         </div>
     </section>
 
-    <section class="delete-zone">
+    <section class="delete-zone" aria-labelledby="s-delete">
         <div class="delete-text">
-            <h3>Elimina Account</h3>
-            <p>Azione permanente. Tutti i tuoi dati verranno rimossi dai nostri sistemi.</p>
+            <h3 id="s-delete">Elimina account</h3>
+            <p>Elimina definitivamente account, profilo, recensioni, foto caricate e richieste di verifica. Non si può annullare.</p>
+            <label class="set-field" style="margin-top:12px">Per confermare scrivi <b>ELIMINA</b><input type="text" id="delete-confirm" autocomplete="off"></label>
+            <p class="set-msg" id="delete-msg" role="status"></p>
         </div>
-        <button class="btn-delete-minimal" onclick="deleteAccount()">Elimina permanentemente</button>
+        <button type="button" class="btn-delete-minimal" id="delete-btn" disabled>Elimina definitivamente</button>
     </section>
 </main>
+<script>
+(function () {
+    const $ = (id) => document.getElementById(id);
+    let user = null, profile = null;
+    const msg = (id, text, ok) => { const el = $(id); el.textContent = text; el.style.color = ok ? 'var(--success)' : 'var(--danger)'; };
+    const err = (e) => (window.UTYAuth ? UTYAuth.mapError(e) : 'Operazione non riuscita.');
+    const dbMsg = (e) => { const m = (e && e.message) || ''; const i = m.indexOf(':'); return m.indexOf('UTY_') > -1 && i > -1 ? m.slice(i + 1).trim() : 'Operazione non riuscita.'; };
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SB_URL = 'https://ccvaevbvnqkfgoarutwx.supabase.co';
-        const SB_KEY = 'sb_publishable_uXuSLaEAjNJwWJVJ3ywSDw_SB6YbMMo';
-        const supabaseClient = supabase.createClient(SB_URL, SB_KEY);
-
-        // Caricamento Dati Iniziale
-        window.onload = async () => {
-            const { data: { session } } = await supabaseClient.auth.getSession();
-            if(!session) { window.location.href = "login.html"; return; }
-
-            const u = session.user;
-            document.getElementById('display-name').innerText = u.user_metadata.full_name || "Studente";
-            document.getElementById('display-email').innerText = u.email;
-            document.getElementById('display-school').innerText = u.user_metadata.school_path || "Non specificato";
-        };
-
-        // Funzione per mostrare/nascondere gli input di modifica
-        function toggleEdit(field) {
-            const display = document.getElementById(`display-${field}`);
-            const input = document.getElementById(`edit-${field}-input`);
-            const link = event.target;
-
-            if (input.style.display === "none" || input.style.display === "") {
-                input.style.display = "block";
-                display.style.display = "none";
-                link.innerText = "Salva modifiche";
-                input.focus();
-            } else {
-                saveData(field, input.value);
-                input.style.display = "none";
-                display.style.display = "block";
-                link.innerText = `Modifica ${field}`;
-            }
+    async function start() {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (!session) { location.href = 'login.html?next=' + encodeURIComponent('impostazioni.html'); return; }
+        user = session.user;
+        const r = await supabaseClient.from('profiles').select('display_name, percorso_studi, birth_year').eq('id', user.id).maybeSingle();
+        profile = r.data || {};
+        $('set-name').value = profile.display_name || '';
+        $('set-percorso').value = profile.percorso_studi || '';
+        $('set-email').value = user.email || '';
+        if (!profile.birth_year) {
+            $('birth-wrap').hidden = false;
+            const y = new Date().getFullYear(), sel = $('set-birth');
+            for (let i = y - 14; i >= y - 100; i--) sel.add(new Option(String(i), String(i)));
         }
-
-        async function saveData(field, value) {
-            if(!value) return;
-            const msg = document.getElementById('status-msg');
-            
-            let updateObj = {};
-            if(field === 'name') updateObj = { data: { full_name: value } };
-            if(field === 'school') updateObj = { data: { school_path: value } };
-            
-            // Nota: Cambiare email richiede logica di conferma via mail su Supabase
-            if(field === 'email') {
-                const { error } = await supabaseClient.auth.updateUser({ email: value });
-                if(error) msg.innerHTML = `<span style="color:red">Errore email: ${error.message}</span>`;
-                else msg.innerHTML = `<span style="color:var(--accent)">Controlla la nuova mail per confermare!</span>`;
-                return;
-            }
-
-            const { data, error } = await supabaseClient.auth.updateUser(updateObj);
-            
-            if(error) msg.innerHTML = `<span style="color:red">${error.message}</span>`;
-            else {
-                msg.innerHTML = `<span style="color:lightgreen">Profilo aggiornato!</span>`;
-                document.getElementById(`display-${field}`).innerText = value;
-            }
-        }
-
-        async function deleteAccount() {
-            if(confirm("Sei assolutamente sicuro? Non potrai tornare indietro.")) {
-                const { error } = await supabaseClient.auth.signOut();
-                alert("Account rimosso (Simulazione). Verrai riportato alla Home.");
-                window.location.href = "index.html";
-            }
-        }
-
-// Nuova funzione per il menu password
-    function togglePasswordMenu() {
-        const menu = document.getElementById('password-menu');
-        menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+        bind();
     }
 
-    async function updatePassword() {
-        const p1 = document.getElementById('new-pass').value;
-        const p2 = document.getElementById('confirm-pass').value;
-        if(p1 !== p2) { alert("Le password non coincidono"); return; }
-        
-        const { error } = await supabaseClient.auth.updateUser({ password: p1 });
-        if(error) alert(error.message);
-        else { alert("Password aggiornata!"); togglePasswordMenu(); }
+    function bind() {
+        $('profile-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = $('set-name').value.trim();
+            if (name && (name.length < 2 || name.length > 30 || /[<>]/.test(name))) return msg('profile-msg', 'Il nickname deve avere tra 2 e 30 caratteri.');
+            const percorso = $('set-percorso').value || null;
+            const up = await supabaseClient.from('profiles').update({ display_name: name || null, percorso_studi: percorso, updated_at: new Date().toISOString() }).eq('id', user.id);
+            if (up.error) return msg('profile-msg', 'Salvataggio non riuscito.');
+            await supabaseClient.auth.updateUser({ data: { display_name: name || null, percorso_studi: percorso } });
+            if (!$('birth-wrap').hidden && $('set-birth').value) {
+                const b = await supabaseClient.rpc('set_birth_year', { p_year: parseInt($('set-birth').value, 10) });
+                if (b.error) return msg('profile-msg', dbMsg(b.error));
+                $('birth-wrap').hidden = true;
+            }
+            msg('profile-msg', 'Profilo aggiornato.', true);
+        });
+
+        $('email-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = $('set-email').value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return msg('email-msg', 'Email non valida.');
+            if (email === user.email) return msg('email-msg', 'È già la tua email attuale.');
+            const r = await supabaseClient.auth.updateUser({ email }, { emailRedirectTo: (window.UTY_BASE || '') + 'impostazioni.html' });
+            if (r.error) return msg('email-msg', err(r.error));
+            msg('email-msg', 'Ti abbiamo inviato un link di conferma: il cambio diventa effettivo dopo averlo aperto.', true);
+        });
+
+        $('password-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const p1 = $('set-pass').value, p2 = $('set-pass2').value;
+            const v = window.UTYAuth ? UTYAuth.validatePassword(p1) : (p1.length < 8 ? 'Almeno 8 caratteri.' : '');
+            if (v) return msg('pass-msg', v);
+            if (p1 !== p2) return msg('pass-msg', 'Le due password non coincidono.');
+            const r = await supabaseClient.auth.updateUser({ password: p1 });
+            if (r.error) return msg('pass-msg', err(r.error));
+            e.target.reset();
+            msg('pass-msg', 'Password aggiornata.', true);
+        });
+
+        $('export-btn').addEventListener('click', async () => {
+            const [p, rv, ph, mb] = await Promise.all([
+                supabaseClient.from('profiles').select('*').eq('id', user.id).maybeSingle(),
+                supabaseClient.from('school_reviews').select('*').eq('author_id', user.id),
+                supabaseClient.from('school_photos_problems').select('id, school_id, storage_path, didascalia, status, created_at').eq('user_id', user.id),
+                supabaseClient.from('school_members').select('*').eq('user_id', user.id)
+            ]);
+            const data = { esportato_il: new Date().toISOString(), account: { id: user.id, email: user.email, creato_il: user.created_at },
+                profilo: p.data, recensioni: rv.data || [], foto_segnalazioni: ph.data || [], richieste_verifica_scuola: mb.data || [] };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'uptoyou-miei-dati.json'; a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        });
+
+        $('delete-confirm').addEventListener('input', (e) => { $('delete-btn').disabled = e.target.value.trim() !== 'ELIMINA'; });
+        $('delete-btn').addEventListener('click', async () => {
+            const btn = $('delete-btn'); btn.disabled = true;
+            msg('delete-msg', 'Eliminazione in corso…', true);
+            try {
+                // 1) file caricati dall'utente nello Storage (cartella = id utente)
+                for (const bucket of ['school-photos-problems', 'school-photos-official']) {
+                    const top = await supabaseClient.storage.from(bucket).list(user.id, { limit: 1000 });
+                    for (const folder of (top.data || [])) {
+                        const inner = await supabaseClient.storage.from(bucket).list(user.id + '/' + folder.name, { limit: 1000 });
+                        const paths = (inner.data || []).map(f => user.id + '/' + folder.name + '/' + f.name);
+                        if (paths.length) await supabaseClient.storage.from(bucket).remove(paths);
+                    }
+                }
+                // 2) account e dati collegati (eliminati a cascata nel database)
+                const r = await supabaseClient.rpc('delete_my_account');
+                if (r.error) throw r.error;
+                await supabaseClient.auth.signOut();
+                alert('Account eliminato.');
+                location.href = 'index.html';
+            } catch (e) {
+                msg('delete-msg', 'Eliminazione non riuscita. Scrivi a info.uptoyou.team@gmail.com e la completeremo noi.');
+                btn.disabled = false;
+            }
+        });
     }
-    
-    // La funzione toggleEdit ora gestisce correttamente il selettore per 'school'
-    </script>
+    document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
 </body>
 </html>

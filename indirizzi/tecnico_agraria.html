@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ist. Tecnico Agrario - Sbocchi Futuri</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Ist. Tecnico Agrario - Sbocchi Futuri">
+    <meta property="og:description" content="Test di orientamento gratuito e recensioni moderate delle scuole superiori.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/indirizzi/tecnico_agraria.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="indirizzi.css">
+    <script src="../js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/app.js"></script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">UP<span>TOYOU</span></a></div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Orientati ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../rapido.html">Orientamento Rapido</a></li>
+                    <li><a href="../guidato.html">Orientamento Guidato</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Per le scuole ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../per-le-scuole.html">Per le scuole</a></li>
+                    <li><a href="../classe.html">Accesso classe</a></li>
+                </ul>
+            </li>
+            <li><a href="../contatti.html">Contatti</a></li>
+            <li id="auth-nav-item" class="nav-auth-container"></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- TITOLO TOP -->
+    <div class="materia-title-outer">
+        <h1>Tecnico Agrario</h1>
+    </div>
+
+    <!-- STRISCIA HERO CON IMMAGINE E TESTO -->
+    <section class="hero-materia">
+        <div class="hero-container">
+            <div class="hero-image-side">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1557234195-bd9f290f0e4d?q=80&w=1200" alt="Tecnologia Agraria e Biotecnologie">
+            </div>
+            
+            <div class="hero-text-side">
+                <p>
+                    L'Istituto Tecnico Agrario ti forma come una figura chiave per il futuro del pianeta: il perito agrario. Qui approfondirai le biotecnologie, l'estimo e la gestione del marketing agroalimentare. Imparerai a progettare sistemi agricoli sostenibili, a condurre analisi di laboratorio per garantire la sicurezza alimentare e a gestire l'innovazione tecnologica applicata alle colture e agli allevamenti, con un occhio attento alla tutela dell'ambiente e del paesaggio.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENITORE SBOCCHI RIPRISTINATO -->
+    <div class="sbocchi-intro">
+        <h2>Possibili Sbocchi Futuri</h2>
+        <p>
+            Il diploma tecnico permette l'iscrizione all'Albo dei Periti Agrari per svolgere la libera professione o lavorare come consulente per certificazioni bio e qualità. Fornisce basi solide per le facoltà di Agraria, Scienze Forestali, Enologia e Veterinaria. È la scelta perfetta per chi punta a ruoli direttivi in aziende agricole moderne, industrie di trasformazione alimentare o enti pubblici che si occupano di sviluppo rurale e controlli fitosanitari.
+        </p>
+    </div>
+    
+    <!-- GRID DELLE CARD -->
+    <div class="info-container">
+        <!-- Card 1 -->
+        <div class="info-card">
+            <div class="card-image"><img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1589923188900-85dae523342b?q=80&w=800"></div>
+            <div class="card-content">
+                <h3>Produzioni & Estimo</h3>
+                <p>Sbocchi in Consulenza e Gestione Aziendale.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Consulente per finanziamenti europei, tecnico addetto alla stima di fondi rustici e direttore di aziende agricole hi-tech.</div>
+            </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="info-card">
+            <div class="card-image"><img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=400&h=250&fit=crop"></div>
+            <div class="card-content">
+                <h3>Trasformazione Prodotti</h3>
+                <p>Sbocchi in Enologia e Industrie Alimentari.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Responsabile della qualità nelle filiere del vino, dell'olio e dei latticini, e tecnico di laboratorio per il controllo dei processi produttivi.</div>
+            </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="info-card">
+            <div class="card-image"><img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=400&h=250&fit=crop"></div>
+            <div class="card-content">
+                <h3>Biotecnologie Verdi</h3>
+                <p>Sbocchi in Ricerca e Sostenibilità.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Specialista in agricoltura di precisione, selezione varietale e difesa delle colture con metodi a basso impatto ambientale.</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTTONI DI NAVIGAZIONE -->
+    <div class="bottom-nav">
+        <a href="../rapido.html" class="btn-bottom">&larr; Altri Indirizzi</a>
+        <a href="../contatti.html" class="help-link">Domande?</a>
+        <a href="../guidato.html" class="btn-bottom">Test Attitudinale</a>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo">UP<span>TOYOU</span></div>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Orientamento</h4>
+            <ul>
+                <li><a href="../test.html">Test di orientamento</a></li>
+                <li><a href="../guidato.html">Orientamento guidato</a></li>
+                <li><a href="../rapido.html">Orientamento rapido</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="../storia.html">La nostra storia</a></li>
+                <li><a href="../per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="../privacy.html">Privacy</a></li>
+                <li><a href="../termini.html">Termini di servizio</a></li>
+                <li><a href="../contatti.html">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contatti</h4>
+            <ul>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 UpToYou</p>
+    </div>
+</footer>
+
+</body>
+</html>

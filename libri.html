@@ -1,12 +1,22 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="icon" type="image/png" href="img/icon-192.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Up to You - Trova i tuoi Libri di Testo</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link href="style.css" rel="stylesheet">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Up to You - Trova i tuoi Libri di Testo">
+    <meta property="og:description" content="Test di orientamento gratuito e recensioni moderate delle scuole superiori.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/libri.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link href="css/style.css" rel="stylesheet">
     <style>
         :root {
             --bg-dark: #080808;
@@ -226,6 +236,10 @@
             border-color: var(--accent);
         }
     </style>
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
 </head>
 <body>
 
@@ -239,21 +253,20 @@
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li class="dropdown">
-                    <a href="#">Lezioni ▾</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="Lezioni/elementari.html">Elementari</a></li>
-                        <li><a href="Lezioni/medie.html">Medie</a></li>
-                        <li><a href="Lezioni/superiori.html">Superiori</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
                     <a href="#">Orientamento ▾</a>
                     <ul class="dropdown-menu">
                         <li><a href="guidato.html">Orientamento Guidato</a></li>
                         <li><a href="rapido.html">Orientamento Rapido</a></li>
                     </ul>
                 </li>
-                <li><a href="contact.html">Contatti</a></li>
+                <li class="dropdown">
+                    <a href="#">Per le scuole ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                        <li><a href="classe.html">Accesso classe</a></li>
+                    </ul>
+                </li>
+                <li><a href="contatti.html">Contatti</a></li>
                 <li><a href="#about">Chi Siamo</a></li>
                 <li id="auth-nav-item" class="nav-auth-container"></li>
             </ul>
@@ -322,7 +335,6 @@
         </div>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const databaseTerritoriale = {
             "ABRUZZO": ["CHIETI", "L'AQUILA", "PESCARA", "TERAMO"],
@@ -347,9 +359,6 @@
             "VENETO": ["BELLUNO", "PADOVA", "ROVIGO", "TREVISO", "VENEZIA", "VERONA", "VICENZA"]
         };
 
-        const SB_URL = 'https://ccvaevbvnqkfgoarutwx.supabase.co';
-        const SB_KEY = 'sb_publishable_uXuSLaEAjNJwWJVJ3ywSDw_SB6YbMMo';
-        const supabaseClient = supabase.createClient(SB_URL, SB_KEY);
 
         const regSel = document.getElementById('regioneSelect');
         const provSel = document.getElementById('provinciaSelect');
@@ -450,10 +459,10 @@
             window.listaScuoleCorrenti = scuole;
 
             return scuole.map(s => `
-                <div class="school-item" onclick="selezionaScuola('${s.CODICESCUOLA}')">
-                    <h4>${s.DENOMINAZIONESCUOLA}</h4>
-                    <p>📍 ${s.DESCRIZIONECOMUNE} - ${s.INDIRIZZOSCUOLA || 'Indirizzo N/D'}</p>
-                    <small style="color:var(--accent-pink); font-size:11px;">Codice: ${s.CODICESCUOLA}</small>
+                <div class="school-item" onclick="selezionaScuola(${UTY.jsArg(s.CODICESCUOLA)})">
+                    <h4>${UTY.esc(s.DENOMINAZIONESCUOLA)}</h4>
+                    <p>📍 ${UTY.esc(s.DESCRIZIONECOMUNE)} - ${UTY.esc(s.INDIRIZZOSCUOLA || 'Indirizzo N/D')}</p>
+                    <small style="color:var(--accent-pink); font-size:11px;">Codice: ${UTY.esc(s.CODICESCUOLA)}</small>
                 </div>
             `).join('');
         }

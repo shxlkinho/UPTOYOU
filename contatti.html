@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatti · UpToYou</title>
+    <link rel="stylesheet" href="css/fonts.css">
+    <meta name="description" content="Come contattare il team di UpToYou."
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Contatti · UpToYou">
+    <meta property="og:description" content="Come contattare il team di UpToYou.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/contatti.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">>
+    <link rel="icon" type="image/png" href="img/icon-192.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <style>.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:10px 0 20px}.contact-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:20px}.contact-box h2{margin-top:0;border:0;padding:0;font-size:1.05rem;color:var(--accent)}.small{font-size:.86rem;color:var(--text-dim)}.todo{background:rgba(251,191,36,.15);color:#fbbf24;padding:0 4px;border-radius:4px}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Vai al contenuto</a>
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">UP<span>TOYOU</span></a></div>
+        <button class="hamburger-toggle" id="mobile-menu-btn" aria-label="Apri menu"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="nav-links-container">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Orientamento ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="guidato.html">Orientamento guidato</a></li>
+                    <li><a href="rapido.html">Orientamento rapido</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Per le scuole ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                    <li><a href="classe.html">Accesso classe</a></li>
+                </ul>
+            </li>
+            <li><a href="contatti.html">Contatti</a></li>
+            <li id="auth-nav-item" class="nav-auth-container"></li>
+        </ul>
+    </nav>
+</header>
+<main id="main" class="legal-page">
+    <h1>Contatti</h1>
+    <p class="updated">Hai una domanda, un problema o un'idea? Scrivici.</p>
+
+    <div class="contact-grid">
+        <div class="contact-box">
+            <h2>Email</h2>
+            <p><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></p>
+            <p class="small">È il canale per tutto: domande, privacy, segnalazioni, scuole. Non abbiamo un numero di telefono pubblico.</p>
+        </div>
+        <div class="contact-box">
+            <h2>Chi siamo</h2>
+            <p>UpToYou è un progetto di Mawugno Ezechiele Langneble e Manuel D'Amico.</p>
+            <p class="small">Certaldo (FI), Italia</p>
+        </div>
+    </div>
+
+    <h2>Per arrivare prima alla risposta</h2>
+    <ul>
+        <li><strong>Un contenuto da rimuovere</strong> (recensione o foto): usa il pulsante "Segnala" vicino al contenuto, oppure scrivici con oggetto "Rimozione contenuto" e il link alla pagina.</li>
+        <li><strong>Privacy e dati personali</strong>: oggetto "Privacy". Molte richieste le puoi gestire da solo in <a href="impostazioni.html">Impostazioni</a>.</li>
+        <li><strong>Sei una scuola</strong>: richiedi il profilo verificato dalla pagina della tua scuola, oppure scrivici con oggetto "Scuola" dall'indirizzo istituzionale.</li>
+        <li><strong>Problemi con l'account</strong>: prova prima il <a href="recupero-password.html">recupero password</a>.</li>
+    </ul>
+    <p>Siamo un piccolo team e rispondiamo appena possibile. Le richieste sulla privacy ricevono risposta entro 30 giorni, come previsto dalla legge.</p>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo">UP<span>TOYOU</span></div>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Orientamento</h4>
+            <ul>
+                <li><a href="test.html">Test di orientamento</a></li>
+                <li><a href="guidato.html">Orientamento guidato</a></li>
+                <li><a href="rapido.html">Orientamento rapido</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="storia.html">La nostra storia</a></li>
+                <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="termini.html">Termini di servizio</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contatti</h4>
+            <ul>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 UpToYou</p>
+    </div>
+</footer>
+</body>
+</html>

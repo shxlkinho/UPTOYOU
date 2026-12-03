@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liceo Artistico - Sbocchi Futuri</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Liceo Artistico - Sbocchi Futuri">
+    <meta property="og:description" content="Test di orientamento gratuito e recensioni moderate delle scuole superiori.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/indirizzi/liceo_artistico.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="indirizzi.css">
+    <script src="../js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/app.js"></script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">UP<span>TOYOU</span></a></div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Orientati ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../rapido.html">Orientamento Rapido</a></li>
+                    <li><a href="../guidato.html">Orientamento Guidato</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Per le scuole ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../per-le-scuole.html">Per le scuole</a></li>
+                    <li><a href="../classe.html">Accesso classe</a></li>
+                </ul>
+            </li>
+            <li><a href="../contatti.html">Contatti</a></li>
+            <li id="auth-nav-item" class="nav-auth-container"></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- TITOLO TOP -->
+    <div class="materia-title-outer">
+        <h1>Liceo Artistico</h1>
+    </div>
+
+    <!-- STRISCIA HERO CON IMMAGINE E TESTO -->
+    <section class="hero-materia">
+        <div class="hero-container">
+            <div class="hero-image-side">
+                <!-- Immagine di un laboratorio/studio creativo professionale -->
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=1200" alt="Liceo Artistico Laboratorio">
+            </div>
+            
+            <div class="hero-text-side">
+                <p>
+                    Il Liceo Artistico offre una formazione culturale d'eccellenza che coniuga il sapere umanistico con lo sviluppo di abilità tecniche e progettuali. Attraverso lo studio dei linguaggi visivi, della storia dell'arte e della pratica laboratoriale, imparerai a interpretare la realtà in modo critico e a tradurre le tue idee in progetti concreti, padroneggiando sia le tecniche tradizionali che i nuovi strumenti digitali.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENITORE SBOCCHI -->
+    <div class="sbocchi-intro">
+        <h2>Possibili Sbocchi Futuri</h2>
+        <p>
+            Il diploma di Liceo Artistico apre le porte ad un'ampia gamma di percorsi accademici e professionali. È la base ideale per accedere all'Accademia di Belle Arti, alle facoltà di Architettura e ai corsi di Design (Industrial, Fashion, Graphic o Interior). Nel mondo del lavoro, le competenze acquisite sono richiestissime nel settore della comunicazione visiva, del restauro, delle industrie creative e della progettazione digitale.
+        </p>
+    </div>
+    
+    <!-- GRID DELLE CARD -->
+    <div class="info-container">
+        <!-- Card 1: Design e Architettura -->
+        <div class="info-card">
+            <div class="card-image">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Design e Progettazione">
+            </div>
+            <div class="card-content">
+                <h3>Design & Architettura</h3>
+                <p>Progettazione di spazi, prodotti e moda.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Accesso a Architettura, Design del Prodotto, Interior Design e Fashion Styling presso poli universitari e ISIA.</div>
+            </button>
+        </div>
+
+        <!-- Card 2: Comunicazione Visiva e Digital -->
+        <div class="info-card">
+            <div class="card-image">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=800" alt="Grafica e Arte Digitale">
+            </div>
+            <div class="card-content">
+                <h3>Arti Digitali & Grafica</h3>
+                <p>Comunicazione visiva, Concept Art e Game Design.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Carriere come Graphic Designer, Art Director, Illustratore digitale o esperto in modellazione 3D e animazione.</div>
+            </button>
+        </div>
+
+        <!-- Card 3: Beni Culturali e Arti Visive -->
+        <div class="info-card">
+            <div class="card-image">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=800" alt="Restauro e Belle Arti">
+            </div>
+            <div class="card-content">
+                <h3>Conservazione & Belle Arti</h3>
+                <p>Restauro, Curatela di mostre e Pittura/Scultura.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Proseguimento in Accademia (Pittura, Scultura), corsi di Restauro professionale o gestione di beni culturali.</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTTONI DI NAVIGAZIONE -->
+    <div class="bottom-nav">
+        <a href="../rapido.html" class="btn-bottom">&larr; Altri Indirizzi</a>
+        <a href="../contatti.html" class="help-link">Domande?</a>
+        <a href="../guidato.html" class="btn-bottom">Test Attitudinale</a>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo">UP<span>TOYOU</span></div>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Orientamento</h4>
+            <ul>
+                <li><a href="../test.html">Test di orientamento</a></li>
+                <li><a href="../guidato.html">Orientamento guidato</a></li>
+                <li><a href="../rapido.html">Orientamento rapido</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="../storia.html">La nostra storia</a></li>
+                <li><a href="../per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="../privacy.html">Privacy</a></li>
+                <li><a href="../termini.html">Termini di servizio</a></li>
+                <li><a href="../contatti.html">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contatti</h4>
+            <ul>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 UpToYou</p>
+    </div>
+</footer>
+
+</body>
+</html>

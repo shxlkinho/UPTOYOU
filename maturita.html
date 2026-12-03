@@ -3,12 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UpToYou - Archivio Maturità & Recensioni Prof</title>
+    <title>UpToYou - Archivio tracce della Maturità</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="UpToYou - Archivio tracce della Maturità">
+    <meta property="og:description" content="Test di orientamento gratuito e recensioni moderate delle scuole superiori.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/maturita.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/fonts.css">
     
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link href="style.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
     
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
         /* ============================================================
@@ -198,238 +207,11 @@
             box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
         }
 
-        /* ============================================================
-           SEZIONE 2: RECENSIONI
-           ============================================================ */
-
-        /* Stile per la barra di ricerca prof */
-.search-prof-input {
-    width: 100%;
-    padding: 10px 15px 10px 40px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.1);
-    /* Icona lente di ingrandimento in SVG come background */
-    background: rgba(0, 0, 0, 0.4) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E") no-repeat 12px center;
-    color: white;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.95rem;
-    transition: 0.3s;
-    box-sizing: border-box;
-}
-
-.search-prof-input:focus {
-    border-color: #ff00ff;
-    outline: none;
-    box-shadow: 0 0 15px rgba(255, 0, 255, 0.1);
-}
-        .prof-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 40px;
-            align-items: start;
-        }
-        
-        @media (max-width: 968px) {
-            .prof-layout { grid-template-columns: 1fr; }
-        }
-        
-        .glass-panel {
-            background: var(--bg-card);
-            padding: 30px;
-            border-radius: 24px;
-            border: 1px solid rgba(255,255,255,0.05);
-            backdrop-filter: blur(10px);
-        }
-
-        .glass-panel h3 {
-            color: #ff00ff;
-            margin-top: 0;
-            margin-bottom: 25px;
-            font-size: 1.5rem;
-        }
-        
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 15px;
-            margin-bottom: 15px;
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255,255,255,0.1);
-            color: white;
-            border-radius: 12px;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.95rem;
-            transition: 0.3s;
-        }
-
-        .form-group input::placeholder, .form-group textarea::placeholder { color: #666; }
-        .form-group input:focus, .form-group textarea:focus {
-            border-color: #ff00ff;
-            outline: none;
-            box-shadow: 0 0 15px rgba(255, 0, 255, 0.1);
-        }
-        
-        .text-area-group { position: relative; }
-        .form-group textarea { resize: vertical; min-height: 100px; }
-        
-        .counter {
-            position: absolute;
-            bottom: 25px;
-            right: 15px;
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            background: rgba(0,0,0,0.6);
-            padding: 2px 8px;
-            border-radius: 6px;
-        }
-
-        /* Stelle Styling */
-        .rating-input-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-            background: rgba(0,0,0,0.3);
-            padding: 10px 15px;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .rating-input-wrapper span { color: var(--text-dim); font-weight: 600;}
-        
-        .stars-rating {
-            display: flex;
-            flex-direction: row-reverse;
-            justify-content: flex-end;
-        }
-
-        .stars-rating .star {
-            font-size: 2rem;
-            cursor: pointer;
-            color: #333;
-            transition: 0.2s;
-            line-height: 1;
-        }
-        
-        .stars-rating .star:hover,
-        .stars-rating .star:hover ~ .star,
-        .stars-rating .star.active,
-        .stars-rating .star.active ~ .star {
-            color: var(--star-color);
-            text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
-        }
-        
-        .submit-btn {
-            width: 100%;
-            background: linear-gradient(135deg, #ff00ff, #8e44ad);
-            color: white;
-            padding: 15px;
-            border: none;
-            border-radius: 12px;
-            font-family: 'Poppins', sans-serif;
-            font-weight: bold;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 5px 15px rgba(255, 0, 255, 0.3);
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 0, 255, 0.5);
-        }
-
-        /* Feed Recensioni */
-        .review-card {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255,255,255,0.08);
-            padding: 20px;
-            border-radius: 16px;
-            margin-bottom: 20px;
-            transition: 0.3s;
-        }
-
-        .review-card:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.02); }
-        
-        .review-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            padding-bottom: 15px;
-        }
-        
-        .review-stars { 
-            color: var(--star-color); 
-            font-size: 1.2rem;
-            letter-spacing: 2px;
-        }
-        
-        .review-text {
-            font-style: italic;
-            font-size: 1.05rem;
-            color: white;
-            word-wrap: break-word;
-            margin: 0 0 15px 0;
-            line-height: 1.6;
-        }
-        
-        .report-btn {
-            background: rgba(239, 68, 68, 0.1);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            color: var(--danger);
-            font-size: 0.8rem;
-            cursor: pointer;
-            padding: 6px 12px;
-            border-radius: 6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-family: 'Poppins', sans-serif;
-            transition: 0.2s;
-        }
-
-        .report-btn:hover { background: var(--danger); color: white; }
-        
-        /* Adattamento Card Dinamiche */
-        .card-custom {
-            background: var(--bg-card);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 20px;
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            backdrop-filter: blur(10px);
-            transition: var(--transition-smooth);
-        }
-        .card-custom:hover {
-            transform: translateY(-8px);
-            border-color: var(--accent);
-            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.1);
-        }
-        .card-emoji {
-            font-size: 2rem;
-            margin-bottom: 10px;
-            display: block;
-        }
-        .card-btn-action {
-            margin-top: 20px;
-            background: transparent;
-            color: var(--accent);
-            padding: 10px;
-            border-radius: 8px;
-            font-weight: 600;
-            border: 1px solid var(--accent);
-            transition: 0.3s;
-        }
-        .card-btn-action:hover {
-            background: var(--accent);
-            color: #000;
-            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
-        }
-    </style>
+           </style>
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
 </head>
 <body>
 
@@ -450,21 +232,20 @@
             <ul class="nav-links" id="nav-links-container">
                 <li><a href="index.html">Home</a></li>
                 <li class="dropdown">
-                    <a href="#">Lezioni ▾</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="Lezioni/elementari.html">Elementari</a></li>
-                        <li><a href="Lezioni/medie.html">Medie</a></li>
-                        <li><a href="Lezioni/superiori.html">Superiori</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
                     <a href="#">Orientamento ▾</a>
                     <ul class="dropdown-menu">
                         <li><a href="guidato.html">Orientamento Guidato</a></li>
                         <li><a href="rapido.html">Orientamento Rapido</a></li>
                     </ul>
                 </li>
-                <li><a href="contact.html">Contatti</a></li>
+                <li class="dropdown">
+                    <a href="#">Per le scuole ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                        <li><a href="classe.html">Accesso classe</a></li>
+                    </ul>
+                </li>
+                <li><a href="contatti.html">Contatti</a></li>
                 <li id="auth-nav-item" class="nav-auth-container"></li>
             </ul>
         </nav>
@@ -474,13 +255,12 @@
         
         <div class="maturita-header">
             <h1>Maturità & Esami</h1>
-            <p>Preparati all'Esame di Stato scaricando le tracce degli anni passati per il tuo indirizzo, oppure leggi le recensioni sugli stili di valutazione dei commissari esterni e dei professori.</p>
+            <p>Preparati all'Esame di Stato scaricando le tracce degli anni passati per il tuo indirizzo.</p>
         </div>
 
         <div class="maturita-tabs">
             <button class="tab-btn active" onclick="switchTab(this, 'tracce-section')">📚 Archivio Tracce Storiche</button>
-            <button class="tab-btn" onclick="switchTab(this, 'prof-section')">👨‍🏫 Recensioni Professori</button>
-        </div>
+               </div>
 
         <section id="tracce-section" class="tab-content active">
             <div class="filters-wrapper">
@@ -574,172 +354,59 @@
 
             <div id="tracce-grid" class="cards-grid"></div>
         </section>
-
-        <section id="prof-section" class="tab-content">
-            <div class="prof-layout">
-                
-                <div class="glass-panel">
-                    <h3>Valuta un Prof / Commissario</h3>
-                    <form id="form-recensione" onsubmit="handleReviewSubmit(event)">
-                        <div class="form-group">
-                            <input type="text" id="prof-nome" placeholder="Nome e Cognome Docente" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" id="prof-materia" placeholder="Materia Insegnata" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" id="prof-scuola" placeholder="Nome Scuola ed Istituto (es. Liceo Newton)" required>
-                        </div>
-                        
-                        <div class="rating-input-wrapper">
-                            <span>Voto Severità/Equità:</span>
-                            <div class="stars-rating">
-                                <span class="star" data-value="5">&#9733;</span>
-                                <span class="star" data-value="4">&#9733;</span>
-                                <span class="star" data-value="3">&#9733;</span>
-                                <span class="star" data-value="2">&#9733;</span>
-                                <span class="star" data-value="1">&#9733;</span>
-                            </div>
-                            <input type="hidden" id="prof-stelle" value="0">
-                        </div>
-
-                        <div class="form-group text-area-group">
-                            <textarea id="prof-testo" maxlength="150" placeholder="Scrivi una recensione sintetica e utile... (Max 150 caratteri)" required></textarea>
-                            <div id="char-counter" class="counter">0 / 150</div>
-                        </div>
-
-                        <button type="submit" class="submit-btn">Pubblica Recensione</button>
-                    </form>
-                </div>
-
-             <div class="glass-panel">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
-        <h3 style="margin: 0;">Valutazioni Community</h3>
-        <div style="flex: 1; min-width: 200px; max-width: 300px;">
-            <input type="text" id="search-prof" class="search-prof-input" placeholder="Cerca professore..." oninput="filterRecensioni()">
-        </div>
-    </div>
-    <div id="recensioni-feed"></div>
-</div>
-        </section>
     </main>
 
     <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <div class="logo">UP<span>TOYOU</span></div>
-                <p>Orientamento scolastico e professionale per le nuove generazioni.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Link Utili</h4>
-                <ul>
-                    <li><a href="guidato.html">Orientamento Guidato</a></li>
-                    <li><a href="rapido.html">Orientamento Rapido</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Supporto</h4>
-                <ul>
-                    <li>Privacy Policy</li>
-                    <li>Termini di Servizio</li>
-                    <li><a href="contact.html">Contattaci</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Contatti</h4>
-                <ul>
-                    <li>Email: info.uptoyou.team@gmail.com</li>
-                    <li>Toscana, Italia</li>
-                </ul>
-            </div>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo">UP<span>TOYOU</span></div>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Up to You. Tutti i diritti riservati.</p>
+        <div class="footer-col">
+            <h4>Orientamento</h4>
+            <ul>
+                <li><a href="test.html">Test di orientamento</a></li>
+                <li><a href="guidato.html">Orientamento guidato</a></li>
+                <li><a href="rapido.html">Orientamento rapido</a></li>
+            </ul>
         </div>
-    </footer>
-
-    <div id="ai-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 10000; font-family: sans-serif;">
-        <button id="ai-open-btn" style="background: #8e44ad; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; cursor: pointer; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">🧠</button>
-
-        <div id="ai-window" style="display: none; width: 300px; height: 400px; background: white; border: 1px solid #ddd; border-radius: 15px; flex-direction: column; box-shadow: 0 5px 20px rgba(0,0,0,0.2); position: absolute; bottom: 80px; right: 0; overflow: hidden;">
-            <div style="background: #8e44ad; color: white; padding: 15px; font-weight: bold;">UpToYou Mentor AI</div>
-            <div id="ai-messages" style="flex: 1; padding: 10px; overflow-y: auto; font-size: 14px; color: #333; max-height: 280px; background: #fdfdfd;">
-                <p>Ciao! Sono il tuo orientatore. Hai dubbi sulla maturità o sulle materie d'esame?</p>
-            </div>
-            <div style="padding: 10px; border-top: 1px solid #eee; display: flex; background: white;">
-                <input type="text" id="ai-input" placeholder="Scrivi qui..." style="flex: 1; border: 1px solid #ddd; border-radius: 5px; padding: 8px; color: black; outline: none;">
-                <button id="ai-send" style="margin-left: 5px; background: #8e44ad; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer;">Invia</button>
-            </div>
+        <div class="footer-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="storia.html">La nostra storia</a></li>
+                <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="termini.html">Termini di servizio</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contatti</h4>
+            <ul>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
+            </ul>
         </div>
     </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 UpToYou</p>
+    </div>
+</footer>
+
+
 
     <script>
         // ==========================================
         // CONFIGURAZIONE DI SUPABASE
         // ==========================================
-        const SB_URL = 'https://ccvaevbvnqkfgoarutwx.supabase.co';
-        const SB_KEY = 'sb_publishable_uXuSLaEAjNJwWJVJ3ywSDw_SB6YbMMo';
         
         // CORREZIONE DEFINITIVA: Usiamo unicamente 'supabaseClient' per evitare conflitti con il CDN globale
-        const supabaseClient = window.supabase.createClient(SB_URL, SB_KEY);
 
         // ==========================================
         // LOGICA NAVBAR (Login, Hamburger, Auth)
         // ==========================================
-        async function updateNavbar(session) {
-            const authContainer = document.getElementById('auth-nav-item');
-            if (!authContainer) return;
-
-            if (session) {
-                const user = session.user;
-                const displayName = user.user_metadata?.full_name || user.email.split('@')[0];
-                
-                authContainer.className = "user-menu-wrapper";
-                authContainer.innerHTML = `
-                    <div class="user-welcome-box">
-                        Benvenuto, <span>${displayName}</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                    </div>
-                    <ul class="user-dropdown-menu">
-                        <li><a href="profilo.html"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Il mio Profilo</a></li>
-                        <li><a href="settings.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Impostazioni</a></li>
-                        <div class="menu-divider"></div>
-                        <li><a onclick="handleLogout()" class="btn-logout-item"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</a></li>
-                    </ul>
-                `;
-            } else {
-                authContainer.className = "nav-auth-buttons";
-                authContainer.innerHTML = `
-                    <a href="login.html" class="nav-box btn-login">Accedi</a>
-                    <a href="register.html" class="nav-box btn-register">Registrati</a>
-                `;
-            }
-        }
-
-        async function handleLogout() {
-            await supabaseClient.auth.signOut();
-            window.location.reload();
-        }
-
-        supabaseClient.auth.onAuthStateChange((event, session) => updateNavbar(session));
         
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const navLinksContainer = document.getElementById('nav-links-container');
-        if (mobileMenuBtn && navLinksContainer) {
-            mobileMenuBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                mobileMenuBtn.classList.toggle('active');
-                navLinksContainer.classList.toggle('active');
-            });
-            document.addEventListener('click', (e) => {
-                if (navLinksContainer.classList.contains('active') && !navLinksContainer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
-                    mobileMenuBtn.classList.remove('active');
-                    navLinksContainer.classList.remove('active');
-                }
-            });
-        }
-
-        // ==========================================
+// ==========================================
         // CORE: LOGICA PAGINA MATURITA'
         // ==========================================
         
@@ -752,7 +419,6 @@
             element.classList.add('active');
 
             if (sectionId === 'tracce-section') loadTracce();
-            if (sectionId === 'prof-section') loadRecensioni();
         }
 
         // SEZIONE 1: Caricamento Tracce
@@ -798,19 +464,19 @@
                             <div class="card-custom card-traccia">
                                 <div>
                                     <span class="card-emoji">📄</span>
-                                    <h3>${traccia.titolo_traccia || traccia.tipologia}</h3>
+                                    <h3>${UTY.esc(traccia.titolo_traccia || traccia.tipologia)}</h3>
                                     <p style="color: var(--text-dim); margin-top: 5px;">
-                                        <strong>Anno:</strong> ${traccia.anno} <br>
-                                        <strong>Indirizzo:</strong> ${traccia.indirizzo === 'Tutti' ? 'Comune a tutti (Prima Prova)' : traccia.indirizzo}
+                                        <strong>Anno:</strong> ${UTY.esc(traccia.anno)} <br>
+                                        <strong>Indirizzo:</strong> ${traccia.indirizzo === 'Tutti' ? 'Comune a tutti (Prima Prova)' : UTY.esc(traccia.indirizzo)}
                                     </p>
                                 </div>
-                                <a href="${traccia.file_url}" target="_blank" class="card-btn-action" style="text-decoration: none; display: block; text-align: center;">
+                                <a href="${UTY.safeUrl(traccia.file_url)}" rel="noopener noreferrer" target="_blank" class="card-btn-action" style="text-decoration: none; display: block; text-align: center;">
                                     Scarica PDF
                                 </a>
                             </div>
                         `).join('');
                     } else {
-                        container.innerHTML = '<p style="color: var(--text-dim); grid-column: 1 / -1; text-align: center;">Nessuna traccia trouvata per i filtri selezionati.</p>';
+                        container.innerHTML = '<p style="color: var(--text-dim); grid-column: 1 / -1; text-align: center;">Nessuna traccia trovata per i filtri selezionati.</p>';
                     }
                 }
 
@@ -822,144 +488,8 @@
             }
         }
 
-        // SEZIONE 2: Logica Stelle e Counter Form
-        const stars = document.querySelectorAll('.stars-rating .star');
-        stars.forEach(star => {
-            star.addEventListener('click', (e) => {
-                const selectedValue = e.target.getAttribute('data-value');
-                document.getElementById('prof-stelle').value = selectedValue;
-                
-                stars.forEach(s => {
-                    if (parseInt(s.getAttribute('data-value')) <= parseInt(selectedValue)) {
-                        s.classList.add('active');
-                    } else {
-                        s.classList.remove('active');
-                    }
-                });
-            });
-        });
-
-        const textarea = document.getElementById('prof-testo');
-        if (textarea) {
-            textarea.addEventListener('input', (e) => {
-                const len = e.target.value.length;
-                document.getElementById('char-counter').textContent = `${len} / 150`;
-            });
-        }
-
-        async function handleReviewSubmit(e) {
-            e.preventDefault();
-
-            const nome = document.getElementById('prof-nome').value.trim();
-            const materia = document.getElementById('prof-materia').value.trim();
-            const scuola = document.getElementById('prof-scuola').value.trim();
-            const stelle = parseInt(document.getElementById('prof-stelle').value);
-            const testo = document.getElementById('prof-testo').value.trim();
-
-            if (stelle === 0) {
-                alert("Per favore, seleziona un punteggio cliccando sulle stelle!");
-                return;
-            }
-            if (testo.length > 150) {
-                alert("La recensione non può superare i 150 caratteri!");
-                return;
-            }
-
-            const { data: { session } } = await supabaseClient.auth.getSession();
-            if (!session) {
-                alert("Devi effettuare l'accesso su UpToYou per poter recensire un docente!");
-                return;
-            }
-
-            const { error } = await supabaseClient.from('professori_recensioni').insert([
-                {
-                    nome_cognome: nome,
-                    materia: materia,
-                    scuola_id: scuola,
-                    stelle: stelle,
-                    recensione_breve: testo,
-                    creato_da: session.user.id
-                }
-            ]);
-
-            if (error) {
-                alert("Errore nel salvataggio: " + error.message);
-            } else {
-                alert("Recensione pubblicata correttamente!");
-                
-                document.getElementById('form-recensione').reset();
-                document.getElementById('prof-stelle').value = "0";
-                stars.forEach(s => s.classList.remove('active'));
-                document.getElementById('char-counter').textContent = "0 / 150";
-                
-                loadRecensioni();
-            }
-        }
-async function loadRecensioni(searchQuery = '') {
-            let query = supabaseClient
-                .from('professori_recensioni')
-                .select('*')
-                .order('created_at', { ascending: false });
-
-            // Se l'utente ha scritto qualcosa, applica il filtro case-insensitive
-            if (searchQuery.trim() !== '') {
-                query = query.ilike('nome_cognome', `%${searchQuery}%`);
-            }
-
-            const { data: recensioni, error } = await query;
-
-            const feed = document.getElementById('recensioni-feed');
-            
-            if (error) {
-                console.error("Errore nel caricamento dei feedback:", error);
-                if (feed) feed.innerHTML = '<p style="color: #ff4d4d;">Errore nel caricamento.</p>';
-                return;
-            }
-
-            if (!feed) return;
-            feed.innerHTML = '';
-
-            if (!recensioni || recensioni.length === 0) {
-                feed.innerHTML = `<p style="color: var(--text-dim);">Nessuna recensione trovata${searchQuery ? ' per questo professore' : ''}.</p>`;
-                return;
-            }
-
-            recensioni.forEach(r => {
-                const visualStars = '&#9733;'.repeat(r.stelle) + '<span style="color:#444">&#9733;</span>'.repeat(5 - r.stelle);
-                
-                feed.innerHTML += `
-                    <div class="review-card">
-                        <div class="review-header">
-                            <div>
-                                <strong style="font-size: 1.15rem; color: #ff00ff; display: block;">${r.nome_cognome}</strong>
-                                <span style="font-size: 0.85rem; color: var(--text-dim);">${r.materia} &bull; ${r.scuola_id}</span>
-                            </div>
-                            <div class="review-stars">${visualStars}</div>
-                        </div>
-                        <p class="review-text">"${r.recensione_breve}"</p>
-                        <button class="report-btn" onclick="segnalaReview('${r.id}')">&#9872; Segnala</button>
-                    </div>
-                `;
-            });
-        }
-
-        // Funzione per il debounce della ricerca
-        let searchTimeout;
-        function filterRecensioni() {
-            clearTimeout(searchTimeout);
-            const query = document.getElementById('search-prof').value;
-            
-            // Aspetta 300ms dopo che l'utente ha finito di digitare per fare la chiamata
-            searchTimeout = setTimeout(() => {
-                loadRecensioni(query);
-            }, 300);
-        }
-        function segnalaReview(id) {
-            alert("Grazie. La recensione è stata segnalata ai moderatori.");
-        }
-
         // ==========================================
-        // INIT & AI WIDGET
+        // INIT
         // ==========================================
         window.addEventListener('DOMContentLoaded', async () => {
             const { data: { session } } = await supabaseClient.auth.getSession();
@@ -967,13 +497,6 @@ async function loadRecensioni(searchQuery = '') {
             loadTracce();
         });
 
-        const aiBtn = document.getElementById('ai-open-btn');
-        const aiWindow = document.getElementById('ai-window');
-        if(aiBtn && aiWindow) {
-            aiBtn.addEventListener('click', () => {
-                aiWindow.style.display = aiWindow.style.display === 'none' ? 'flex' : 'none';
-            });
-        }
-    </script>
+</script>
 </body>
 </html>

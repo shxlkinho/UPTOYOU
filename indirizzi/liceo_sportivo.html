@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liceo Sportivo - Sbocchi Futuri</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Liceo Sportivo - Sbocchi Futuri">
+    <meta property="og:description" content="Test di orientamento gratuito e recensioni moderate delle scuole superiori.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/indirizzi/liceo_sportivo.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="indirizzi.css">
+    <script src="../js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/app.js"></script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">UP<span>TOYOU</span></a></div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Orientati ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../rapido.html">Orientamento Rapido</a></li>
+                    <li><a href="../guidato.html">Orientamento Guidato</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Per le scuole ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../per-le-scuole.html">Per le scuole</a></li>
+                    <li><a href="../classe.html">Accesso classe</a></li>
+                </ul>
+            </li>
+            <li><a href="../contatti.html">Contatti</a></li>
+            <li id="auth-nav-item" class="nav-auth-container"></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- TITOLO TOP -->
+    <div class="materia-title-outer">
+        <h1>Liceo Sportivo</h1>
+    </div>
+
+    <!-- STRISCIA HERO CON IMMAGINE E TESTO -->
+    <section class="hero-materia">
+        <div class="hero-container">
+            <div class="hero-image-side">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=400&h=250&fit=crop" alt="Sport e Scienza">
+            </div>
+            
+            <div class="hero-text-side">
+                <p>
+                    Il Liceo Scientifico ad indirizzo Sportivo unisce la solida base culturale scientifica alla passione per l'attività fisica. Qui approfondirai le scienze motorie e le discipline sportive non solo a livello pratico, ma anche teorico, studiando la fisiologia, il diritto sportivo e l'economia dello sport. È il percorso perfetto per chi vuole fare della propria passione una professione moderna, comprendendo il mondo atletico a 360 gradi.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENITORE SBOCCHI -->
+    <div class="sbocchi-intro">
+        <h2>Possibili Sbocchi Futuri</h2>
+        <p>
+            Il diploma sportivo apre le porte a molteplici carriere nel mondo agonistico e manageriale. Fornisce una preparazione eccellente per le facoltà di Scienze Motorie, Fisioterapia, Medicina e Management dello Sport. Potrai lavorare nell'organizzazione di grandi eventi, nella gestione di impianti sportivi o nel giornalismo specializzato. È la scelta vincente per chi sogna di diventare un professionista del benessere o un dirigente nel settore sportivo internazionale.
+        </p>
+    </div>
+    
+    <!-- GRID DELLE CARD -->
+    <div class="info-container">
+        <!-- Card 1 -->
+        <div class="info-card">
+            <div class="card-image"><img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=800"></div>
+            <div class="card-content">
+                <h3>Salute & Performance</h3>
+                <p>Sbocchi in Fisioterapia, Nutrizione e Preparazione Atletica.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Ideale per diventare Personal Trainer certificato, specialista in riabilitazione o preparatore per team professionistici.</div>
+            </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="info-card">
+            <div class="card-image"><img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=400&h=250&fit=crop"></div>
+            <div class="card-content">
+                <h3>Sport Management</h3>
+                <p>Sbocchi in Marketing Sportivo e Gestione Eventi.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Carriere come manager di società sportive, procuratore atletico o responsabile comunicazione per brand di abbigliamento tecnico.</div>
+            </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="info-card">
+            <div class="card-image"><img alt="" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800"></div>
+            <div class="card-content">
+                <h3>Diritto & Giornalismo</h3>
+                <p>Sbocchi in Giurisprudenza Sportiva e Media.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Perfetto per intraprendere la strada dell'avvocatura sportiva o diventare giornalista e commentatore per testate specializzate.</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTTONI DI NAVIGAZIONE -->
+    <div class="bottom-nav">
+        <a href="../rapido.html" class="btn-bottom">&larr; Altri Indirizzi</a>
+        <a href="../contatti.html" class="help-link">Domande?</a>
+        <a href="../guidato.html" class="btn-bottom">Test Attitudinale</a>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo">UP<span>TOYOU</span></div>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Orientamento</h4>
+            <ul>
+                <li><a href="../test.html">Test di orientamento</a></li>
+                <li><a href="../guidato.html">Orientamento guidato</a></li>
+                <li><a href="../rapido.html">Orientamento rapido</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="../storia.html">La nostra storia</a></li>
+                <li><a href="../per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="../privacy.html">Privacy</a></li>
+                <li><a href="../termini.html">Termini di servizio</a></li>
+                <li><a href="../contatti.html">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contatti</h4>
+            <ul>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 UpToYou</p>
+    </div>
+</footer>
+
+</body>
+</html>

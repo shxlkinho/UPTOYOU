@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moderazione · UpToYou</title>
+    <link rel="stylesheet" href="css/fonts.css">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="img/icon-192.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/scuola.css">
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <style>
+        .mod-wrap { max-width: 1000px; margin: 0 auto; padding: 120px 5% 60px; }
+        .mod-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+        .mod-tabs button { padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: none; color: #ddd; cursor: pointer; font: 500 0.92rem 'Poppins', sans-serif; }
+        .mod-tabs button[aria-selected="true"] { border-color: var(--accent); color: #fff; background: rgba(79,172,254,0.1); }
+        .mod-tabs .count { display: inline-block; min-width: 22px; padding: 0 6px; margin-left: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); font-size: 0.8rem; }
+        .mod-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; margin-bottom: 14px; display: grid; gap: 8px; }
+        .mod-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .mod-text { white-space: pre-line; overflow-wrap: anywhere; color: #eee; }
+        .mod-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+        .mod-actions select { padding: 10px; border-radius: 10px; background: #111; color: #fff; border: 1px solid rgba(255,255,255,0.15); font-family: inherit; }
+        .mod-photo { grid-template-columns: 220px 1fr; align-items: start; }
+        .mod-photo img { width: 100%; border-radius: 12px; }
+        .badge--warn { background: rgba(251,191,36,0.12); color: #fbbf24; border-color: rgba(251,191,36,0.35); }
+        @media (max-width: 640px) { .mod-photo { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">UP<span>TOYOU</span></a></div>
+        <ul class="nav-links" id="nav-links-container"><li id="auth-nav-item" class="nav-auth-container"></li></ul>
+    </nav>
+</header>
+<main class="mod-wrap" id="main">
+    <h1>Moderazione</h1>
+    <p class="muted">Ogni decisione viene registrata (moderation_log). Un moderatore che è referente di una scuola non può moderarne i contenuti.</p>
+    <p id="mod-gate" class="note-box">Verifica permessi…</p>
+    <div id="mod-panel" hidden>
+        <div class="mod-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="true" aria-controls="q-reviews">Recensioni <span class="count" id="c-reviews">0</span></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="q-photos">Foto <span class="count" id="c-photos">0</span></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="q-responses">Risposte scuole <span class="count" id="c-responses">0</span></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="q-members">Verifica scuole <span class="count" id="c-members">0</span></button>
+        </div>
+        <section id="q-reviews" class="mod-queue" role="tabpanel"></section>
+        <section id="q-photos" class="mod-queue" role="tabpanel" hidden></section>
+        <section id="q-responses" class="mod-queue" role="tabpanel" hidden></section>
+        <section id="q-members" class="mod-queue" role="tabpanel" hidden></section>
+    </div>
+</main>
+<script src="js/moderazione.js"></script>
+</body>
+</html>

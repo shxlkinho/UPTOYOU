@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrati · UpToYou</title>
+    <link rel="stylesheet" href="css/fonts.css">
+    <meta name="description" content="Crea un account UpToYou.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#080808">
+    <link rel="icon" type="image/png" href="img/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js" defer></script>
+</head>
+<body class="auth-body" data-auth-page="register">
+    <a class="skip-link" href="#main">Vai al contenuto</a>
+    <header class="auth-topbar">
+        <div class="logo"><a href="index.html" aria-label="UpToYou, torna alla home">UP<span>TOYOU</span></a></div>
+        <a class="auth-back" href="index.html"><span aria-hidden="true">←</span> Torna al sito</a>
+    </header>
+    <main id="main" class="auth-shell">
+
+        <section class="auth-aside" aria-hidden="false">
+            <h1>La scuola giusta<br>è una scelta <em>tua</em>.</h1>
+            <p>Un account ti serve per salvare i risultati del test e partecipare alla community con recensioni verificate.</p>
+            <ul class="auth-points">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Salvi il risultato del test e lo ritrovi quando vuoi.</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Lasci recensioni guidate sulle scuole, controllate prima della pubblicazione.</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ti chiediamo solo i dati che servono: niente nome e cognome obbligatori.</span></li>
+            </ul>
+        </section>
+        <section class="auth-card" aria-labelledby="auth-title">
+            <form id="auth-form" novalidate>
+                <h2 id="auth-title">Crea il tuo account</h2>
+                <p class="auth-sub">Gratis, in meno di un minuto.</p>
+                <div class="alert" aria-live="polite"></div>
+                <div class="field">
+                    <label for="birth_year">Anno di nascita</label>
+                    <select class="select" id="birth_year" name="birth_year" required aria-describedby="birth-hint birth_year-error">
+                        <option value="">Seleziona…</option>
+                    </select>
+                    <span class="hint" id="birth-hint">Per creare un account servono almeno 14 anni.</span>
+                    <span class="field-error" id="birth_year-error"></span>
+                </div>
+                <div class="alert alert--info is-visible" id="under-age-box" hidden>
+                    Per ora l'account è riservato a chi ha almeno 14 anni. Puoi comunque usare <a class="link" href="test.html">il test di orientamento</a> e tutte le schede delle scuole senza registrarti.
+                </div>
+                <div data-hide-under>
+                <div class="field">
+                    <label for="display_name">Nickname <span class="optional">(facoltativo)</span></label>
+                    <input class="input" type="text" id="display_name" name="display_name" autocomplete="nickname" maxlength="30" aria-describedby="nick-hint display_name-error" placeholder="Es. giulia_08">
+                    <span class="hint" id="nick-hint">Non usare nome e cognome: è il nome che vedrai nel sito.</span>
+                    <span class="field-error" id="display_name-error"></span>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input class="input" type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-error" placeholder="nome@esempio.it">
+                    <span class="field-error" id="email-error"></span>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input class="input" type="password" id="password" name="password" autocomplete="new-password" required aria-describedby="password-hint password-error">
+                        <button type="button" class="toggle-pass" data-toggle-password aria-controls="password" aria-pressed="false" aria-label="Mostra password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    </div>
+                    <div class="strength" data-strength-for="password" aria-describedby="password-hint" data-level="0"><span></span><span></span><span></span><span></span></div>
+                    <span class="hint" id="password-hint" aria-live="polite">Almeno 8 caratteri, con lettere e numeri.</span>
+                    <span class="field-error" id="password-error"></span>
+                </div>
+                <div class="field">
+                    <label for="percorso_studi">Che scuola frequenti? <span class="optional">(facoltativo)</span></label>
+                    <select class="select" id="percorso_studi" name="percorso_studi"><option value="">Preferisco non dirlo</option><optgroup label="Scuola media"><option value="Scuola media">Scuola media</option></optgroup><optgroup label="Licei"><option value="Liceo Artistico">Liceo Artistico</option><option value="Liceo Classico">Liceo Classico</option><option value="Liceo Economico Sociale">Liceo Economico Sociale</option><option value="Liceo Linguistico">Liceo Linguistico</option><option value="Liceo Musicale">Liceo Musicale</option><option value="Liceo Scientifico">Liceo Scientifico</option><option value="Liceo Scienze Applicate">Liceo Scienze Applicate</option><option value="Liceo Scienze Umane">Liceo Scienze Umane</option><option value="Liceo Sportivo">Liceo Sportivo</option></optgroup><optgroup label="Istituti tecnici"><option value="Tecnico AFM">Tecnico AFM</option><option value="Tecnico Agraria">Tecnico Agraria</option><option value="Tecnico Chimica">Tecnico Chimica</option><option value="Tecnico Costruzioni Ambiente Territorio">Tecnico Costruzioni Ambiente Territorio</option><option value="Tecnico Elettronica">Tecnico Elettronica</option><option value="Tecnico Grafica">Tecnico Grafica</option><option value="Tecnico Informatica">Tecnico Informatica</option><option value="Tecnico Meccanica">Tecnico Meccanica</option><option value="Tecnico Moda">Tecnico Moda</option><option value="Tecnico Trasporti">Tecnico Trasporti</option><option value="Tecnico Turismo">Tecnico Turismo</option></optgroup><optgroup label="Istituti professionali"><option value="Professionale Agricoltura">Professionale Agricoltura</option><option value="Professionale Alberghiero">Professionale Alberghiero</option><option value="Professionale Servizi Sanitari">Professionale Servizi Sanitari</option><option value="Professionale Gestione Acque">Professionale Gestione Acque</option><option value="Professionale Made in Italy">Professionale Made in Italy</option><option value="Professionale Manutenzione">Professionale Manutenzione</option><option value="Professionale Odontotecnico">Professionale Odontotecnico</option><option value="Professionale Ottico">Professionale Ottico</option><option value="Professionale Pesca">Professionale Pesca</option><option value="Professionale Servizi Commerciali">Professionale Servizi Commerciali</option><option value="Professionale Servizi Culturali">Professionale Servizi Culturali</option></optgroup><optgroup label="Altro"><option value="Università">Università</option><option value="Lavoro">Lavoro</option><option value="Altro">Altro</option></optgroup></select>
+                </div>
+                <label class="check">
+                    <input type="checkbox" id="accept_terms" name="accept_terms" required aria-describedby="accept_terms-error">
+                    <span>Accetto i <a href="termini.html" target="_blank" rel="noopener">Termini di servizio</a> e ho letto l'<a href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a>.<span class="field-error" id="accept_terms-error"></span></span>
+                </label>
+                <button type="submit" class="auth-submit"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Crea account</span></button>
+                </div>
+                <p class="auth-foot">Hai già un account? <a class="link" href="login.html">Accedi</a></p>
+            </form>
+            <div id="auth-done" class="auth-success" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+                <h2 tabindex="-1">Controlla la tua email</h2>
+                <p>Abbiamo inviato un link di conferma a <strong id="done-email"></strong>. Aprilo per attivare l'account (guarda anche nello spam).</p>
+                <button type="button" class="link" id="done-resend">Non è arrivata? Inviala di nuovo</button>
+                <p class="auth-foot"><a class="link" href="login.html">Vai al login</a></p>
+            </div>
+        </section>
+    </main>
+    <p class="auth-legal"><a href="privacy.html">Privacy</a> · <a href="termini.html">Termini</a> · <a href="contatti.html">Contatti</a></p>
+</body>
+</html>

@@ -4,11 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UpToYou - La Nostra Storia</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="UpToYou - La Nostra Storia">
+    <meta property="og:description" content="Test di orientamento gratuito e recensioni moderate delle scuole superiori.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/storia.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/fonts.css">
     
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link href="style.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
     
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
         /* ============================================================
@@ -238,6 +247,10 @@
             .manifesto-box p { font-size: 1.1rem; }
         }
     </style>
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
 </head>
 <body>
 
@@ -258,21 +271,20 @@
             <ul class="nav-links" id="nav-links-container">
                 <li><a href="index.html">Home</a></li>
                 <li class="dropdown">
-                    <a href="#">Lezioni ▾</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="Lezioni/elementari.html">Elementari</a></li>
-                        <li><a href="Lezioni/medie.html">Medie</a></li>
-                        <li><a href="Lezioni/superiori.html">Superiori</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown">
                     <a href="#">Orientamento ▾</a>
                     <ul class="dropdown-menu">
                         <li><a href="guidato.html">Orientamento Guidato</a></li>
                         <li><a href="rapido.html">Orientamento Rapido</a></li>
                     </ul>
                 </li>
-                <li><a href="contact.html">Contatti</a></li>
+                <li class="dropdown">
+                    <a href="#">Per le scuole ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                        <li><a href="classe.html">Accesso classe</a></li>
+                    </ul>
+                </li>
+                <li><a href="contatti.html">Contatti</a></li>
                 <li id="auth-nav-item" class="nav-auth-container"></li>
             </ul>
         </nav>
@@ -282,62 +294,60 @@
         
         <section class="story-hero">
             <p class="subtitle">Chi Siamo</p>
-            <h1>Niente Burocrazia.<br>Solo la Realizzazione di <span>UpToYou</span></h1>
+            <h1>La storia dietro la Realizzazione di <span>UpToYou</span></h1>
         </section>
 
         <section class="manifesto-box">
-            <p>Siamo cresciuti sentendoci dire che per scegliere il nostro futuro bastava un opuscolo cartaceo o un test a crocette standardizzato fatto nell'ora di supplenza alle superiori. Risultato? Università sbagliate, talenti sprecati e ragazzi disorientati. Abbiamo capito che l'unico modo per capire davvero una strada è chiederlo a chi la sta già percorrendo. UpToYou è nato da qui: per azzerare il caos e rimettere il futuro nelle mani degli studenti.</p>
+            <p>Per troppo tempo, l’orientamento scolastico è stato gestito con metodi spesso incapaci di cogliere le reali aspirazioni, attitudini e potenzialità di ogni studente.
+Il risultato è un percorso segnato da incertezza, scelte non consapevoli e talenti che rischiano di rimanere inespressi.<br>
+UpToYou nasce per offrire un approccio più concreto e autentico all’orientamento aiutando gli studenti a conoscere le proprie possibilità attraverso informazioni affidabili e le esperienze dirette di chi quei percorsi li sta già vivendo.
+Vogliamo ridurre la complessità delle scelte formative, trasformare il disorientamento in consapevolezza e restituire agli studenti un ruolo attivo nella costruzione del proprio futuro.</p>
         </section>
 
         <section class="timeline">
             
             <div class="timeline-item">
                 <div class="timeline-date">La Scintilla</div>
-                <div class="timeline-title">Il test inutile e la frustrazione</div>
                 <div class="timeline-content">
-                    Tutto ha inizio in un'aula informatica delle superiori durante l'anno del diploma. Davanti all'ennesimo test di orientamento antiquato che suggeriva professioni fuori dal mondo, nasce l'idea: perché non esiste un posto dove gli studenti possono confrontarsi sui veri programmi d'esame, raccogliere le tracce reali della Maturità e recensire onestamente i metodi dei professori?
+                    Tutto ha inizio in un'aula delle superiori durante l'anno del diploma. Dopo aver elaborato dati da parte di studenti insoddisfatti della loro scuola in tutta Toscana ci siamo sentiti in dovere di aiutare a migliorare e a rendere consapevole la scelta della scuola superiore con l' obiettivo di ridurre la dispersione scolastica.
                 </div>
             </div>
 
             <div class="timeline-item highlight">
-                <div class="timeline-date">La prima riga di codice</div>
-                <div class="timeline-title">Dall'idea al Prototipo Dark</div>
+                <div class="timeline-date">Il Client Focus Award JA Italia 2024</div>
                 <div class="timeline-content">
-                    Notti insonni passate a scrivere linee di codice, configurare database su Supabase e studiare l'interfaccia perfetta. Niente design noiosi e ministeriali: volevamo una web app moderna, veloce, accessibile da mobile (PWA) e con un look vicino alla cultura digitale dei giovani d'oggi. Nasce l'ossatura di UpToYou.
+                    Nasce l'ossatura di UpToYou. Il Team si è impegnato a sviluppare il progetto per poi candidarsi ai Campionati di Imprenditorialità dove ha vinto il Premio "Migliore Mini Azienda della Toscana" e successivamente il Premio Nazionale "Client Focus Award" che ci ha permesso di ampliare la nostra fama e di relazionarci con gli Istituti per dar via all' espansione di UpToYou.
                 </div>
             </div>
 
             <div class="timeline-item">
-                <div class="timeline-date">Oggi e Domani</div>
-                <div class="timeline-title">La Community prende il controllo</div>
+                <div class="timeline-date">La Crescita sui Social </div>
                 <div class="timeline-content">
-                    UpToYou ha smesso di essere il progetto isolato di uno sviluppatore ed è diventato un ecosistema aperto. Dalla scuola elementare fino ai test universitari e all'archivio della Maturità, la piattaforma vive e cresce solo grazie alle informazioni inserite, verificate e condivise ogni giorno dai ragazzi di tutta Italia. 
+                    UpToYou ha smesso di essere il progetto isolato di un piccolo Team ed è diventato un ecosistema aperto alle opinioni della Community. Un' analisi dimostra che gli studenti delle medie e delle superiori sono i piu attivi sulle nostre piattaforme social.<br>
+                     Grazie a questo nel breve periodo saremo in grado di popolare i nostri Database con le Recensioni fornite direttamente da loro.
                 </div>
             </div>
 
         </section>
 
         <section class="values-section">
-            <h2>I pilastri su cui abbiamo costruito tutto</h2>
+            <h2><strong>I PILASTRI SU CUI ABBIAMO COSTRUITO TUTTO</strong> </h2>
             <div class="values-grid">
                 
                 <div class="value-card">
                     <span class="value-icon">📢</span>
                     <h3>Pari a Pari (Peer-to-Peer)</h3>
-                    <p>Nessun filtro accademico o linguaggio incomprensibile. I consigli arrivano direttamente da studenti che hanno affrontato le tue stesse identiche difficoltà un mese o un anno prima di te.</p>
+                    <p>Nessun filtro accademico o linguaggio incomprensibile. I consigli arrivano direttamente da studenti che hanno affrontato le tue stesse identiche difficoltà prima di te.</p>
                 </div>
 
                 <div class="value-card">
                     <span class="value-icon">⚡</span>
                     <h3>Trasparenza Totale</h3>
-                    <p>Crediamo nelle recensioni oneste e costruttive. Sapere come spiega un professore o la reale difficoltà di una traccia d'esame è un diritto di ogni studente per prepararsi al meglio.</p>
+                    <p> Crediamo in un orientamento basato su informazioni chiare,
+                           esperienze dirette e contributi responsabili degli studenti,
+                             per affrontare con maggiore consapevolezza la scelta della scuola superiore.</p>
                 </div>
 
-                <div class="value-card">
-                    <span class="value-icon">🤝</span>
-                    <h3>Nessun Profitto, Solo Utilità</h3>
-                    <p>UpToYou è una piattaforma libera, nata per essere democratica e accessibile a tutti, dalle elementari all'università, senza pubblicità invasive o paywall.</p>
-                </div>
 
             </div>
         </section>
@@ -351,120 +361,54 @@
     </main>
 
     <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <div class="logo">UP<span>TOYOU</span></div>
-                <p>Orientamento scolastico e professionale per le nuove generazioni.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Link Utili</h4>
-                <ul>
-                    <li><a href="guidato.html">Orientamento Guidato</a></li>
-                    <li><a href="rapido.html">Orientamento Rapido</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Supporto</h4>
-                <ul>
-                    <li>Privacy Policy</li>
-                    <li>Termini di Servizio</li>
-                    <li><a href="contact.html">Contattaci</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Contatti</h4>
-                <ul>
-                    <li>Email: info.uptoyou.team@gmail.com</li>
-                    <li>Toscana, Italia</li>
-                </ul>
-            </div>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo">UP<span>TOYOU</span></div>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Up to You. Tutti i diritti riservati.</p>
+        <div class="footer-col">
+            <h4>Orientamento</h4>
+            <ul>
+                <li><a href="test.html">Test di orientamento</a></li>
+                <li><a href="guidato.html">Orientamento guidato</a></li>
+                <li><a href="rapido.html">Orientamento rapido</a></li>
+            </ul>
         </div>
-    </footer>
-
-    <div id="ai-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 10000; font-family: sans-serif;">
-        <button id="ai-open-btn" style="background: #8e44ad; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; cursor: pointer; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">🧠</button>
-
-        <div id="ai-window" style="display: none; width: 300px; height: 400px; background: white; border: 1px solid #ddd; border-radius: 15px; flex-direction: column; box-shadow: 0 5px 20px rgba(0,0,0,0.2); position: absolute; bottom: 80px; right: 0; overflow: hidden;">
-            <div style="background: #8e44ad; color: white; padding: 15px; font-weight: bold;">UpToYou Mentor AI</div>
-            <div id="ai-messages" style="flex: 1; padding: 10px; overflow-y: auto; font-size: 14px; color: #333; max-height: 280px; background: #fdfdfd;">
-                <p>Ciao! Sono il tuo orientatore. Hai dubbi sul funzionamento della piattaforma?</p>
-            </div>
-            <div style="padding: 10px; border-top: 1px solid #eee; display: flex; background: white;">
-                <input type="text" id="ai-input" placeholder="Scrivi qui..." style="flex: 1; border: 1px solid #ddd; border-radius: 5px; padding: 8px; color: black; outline: none;">
-                <button id="ai-send" style="margin-left: 5px; background: #8e44ad; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer;">Invia</button>
-            </div>
+        <div class="footer-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="storia.html">La nostra storia</a></li>
+                <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="termini.html">Termini di servizio</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contatti</h4>
+            <ul>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
+            </ul>
         </div>
     </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 UpToYou</p>
+    </div>
+</footer>
+
 
     <script>
         // ==========================================
         // CONFIGURAZIONE DI SUPABASE
         // ==========================================
-        const SB_URL = 'https://ccvaevbvnqkfgoarutwx.supabase.co';
-        const SB_KEY = 'sb_publishable_uXuSLaEAjNJwWJVJ3ywSDw_SB6YbMMo';
         
-        const supabaseClient = window.supabase.createClient(SB_URL, SB_KEY);
 
         // ==========================================
         // LOGICA NAVBAR (Login, Hamburger, Auth)
         // ==========================================
-        async function updateNavbar(session) {
-            const authContainer = document.getElementById('auth-nav-item');
-            if (!authContainer) return;
-
-            if (session) {
-                const user = session.user;
-                const displayName = user.user_metadata?.full_name || user.email.split('@')[0];
-                
-                authContainer.className = "user-menu-wrapper";
-                authContainer.innerHTML = `
-                    <div class="user-welcome-box">
-                        Benvenuto, <span>${displayName}</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                    </div>
-                    <ul class="user-dropdown-menu">
-                        <li><a href="profilo.html"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Il mio Profilo</a></li>
-                        <li><a href="settings.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Impostazioni</a></li>
-                        <div class="menu-divider"></div>
-                        <li><a onclick="handleLogout()" class="btn-logout-item"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</a></li>
-                    </ul>
-                `;
-            } else {
-                authContainer.className = "nav-auth-buttons";
-                authContainer.innerHTML = `
-                    <a href="login.html" class="nav-box btn-login">Accedi</a>
-                    <a href="register.html" class="nav-box btn-register">Registrati</a>
-                `;
-            }
-        }
-
-        async function handleLogout() {
-            await supabaseClient.auth.signOut();
-            window.location.reload();
-        }
-
-        supabaseClient.auth.onAuthStateChange((event, session) => updateNavbar(session));
         
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const navLinksContainer = document.getElementById('nav-links-container');
-        if (mobileMenuBtn && navLinksContainer) {
-            mobileMenuBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                mobileMenuBtn.classList.toggle('active');
-                navLinksContainer.classList.toggle('active');
-            });
-            document.addEventListener('click', (e) => {
-                if (navLinksContainer.classList.contains('active') && !navLinksContainer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
-                    mobileMenuBtn.classList.remove('active');
-                    navLinksContainer.classList.remove('active');
-                }
-            });
-        }
-
-        // ==========================================
+// ==========================================
         // INIT & AI WIDGET
         // ==========================================
         window.addEventListener('DOMContentLoaded', async () => {
@@ -472,13 +416,6 @@
             updateNavbar(session);
         });
 
-        const aiBtn = document.getElementById('ai-open-btn');
-        const aiWindow = document.getElementById('ai-window');
-        if(aiBtn && aiWindow) {
-            aiBtn.addEventListener('click', () => {
-                aiWindow.style.display = aiWindow.style.display === 'none' ? 'flex' : 'none';
-            });
-        }
-    </script>
+</script>
 </body>
 </html>

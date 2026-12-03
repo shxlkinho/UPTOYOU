@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liceo Musicale - Sbocchi Futuri</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Liceo Musicale - Sbocchi Futuri">
+    <meta property="og:description" content="Test di orientamento gratuito e recensioni moderate delle scuole superiori.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/indirizzi/liceo_musicale.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="indirizzi.css">
+    <script src="../js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/app.js"></script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">UP<span>TOYOU</span></a></div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Orientati ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../rapido.html">Orientamento Rapido</a></li>
+                    <li><a href="../guidato.html">Orientamento Guidato</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Per le scuole ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../per-le-scuole.html">Per le scuole</a></li>
+                    <li><a href="../classe.html">Accesso classe</a></li>
+                </ul>
+            </li>
+            <li><a href="../contatti.html">Contatti</a></li>
+            <li id="auth-nav-item" class="nav-auth-container"></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- TITOLO TOP -->
+    <div class="materia-title-outer">
+        <h1>Liceo Musicale</h1>
+    </div>
+
+    <!-- STRISCIA HERO CON IMMAGINE E TESTO -->
+    <section class="hero-materia">
+        <div class="hero-container">
+            <div class="hero-image-side">
+                <!-- Immagine professionale di una performance o studio di registrazione -->
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?q=80&w=1200" alt="Musica e Performance">
+            </div>
+            
+            <div class="hero-text-side">
+                <p>
+                    Il Liceo Musicale è il percorso ideale per chi desidera trasformare il talento in una professione. Qui la musica non è solo una passione, ma una disciplina rigorosa: studierai due strumenti, teoria e composizione, storia della musica e tecnologie musicali. Imparerai a padroneggiare il linguaggio dei suoni, sviluppando al contempo una solida cultura liceale che ti permetterà di comprendere il ruolo dell'arte nella società contemporanea.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENITORE SBOCCHI -->
+    <div class="sbocchi-intro">
+        <h2>Possibili Sbocchi Futuri</h2>
+        <p>
+            Il diploma del Liceo Musicale garantisce l'accesso diretto ai corsi accademici del Conservatorio (AFAM) e a qualsiasi facoltà universitaria. Le competenze acquisite aprono porte non solo nel campo dell'esecuzione strumentale e canora, ma anche nella composizione, nella direzione d'orchestra, nella critica musicale e nelle nuove frontiere della produzione digitale e del Sound Design.
+        </p>
+    </div>
+    
+    <!-- GRID DELLE CARD -->
+    <div class="info-container">
+        <!-- Card 1: Esecuzione e Insegnamento -->
+        <div class="info-card">
+            <div class="card-image">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800" alt="Performance Musicale">
+            </div>
+            <div class="card-content">
+                <h3>Performance & Didattica</h3>
+                <p>Sbocchi in Orchestre, Teatri e Scuole di Musica.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Carriere come solista, orchestrale, corista o docente di strumento presso scuole medie a indirizzo musicale o licei.</div>
+            </button>
+        </div>
+
+        <!-- Card 2: Music Tech e Produzione -->
+        <div class="info-card">
+            <div class="card-image">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=800" alt="Produzione Musicale">
+            </div>
+            <div class="card-content">
+                <h3>Tecnologia & Sound Design</h3>
+                <p>Sbocchi in Studi di Registrazione e Media.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Professioni come Tecnico del Suono, Sound Designer per videogiochi e cinema, o produttore di musica elettronica.</div>
+            </button>
+        </div>
+
+        <!-- Card 3: Management della Cultura -->
+        <div class="info-card">
+            <div class="card-image">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800" alt="Eventi e Management">
+            </div>
+            <div class="card-content">
+                <h3>Management & Spettacolo</h3>
+                <p>Sbocchi in Organizzazione Eventi e Case Discografiche.</p>
+            </div>
+            <button class="card-btn">Settori Chiave
+                <div class="tooltip">Ideale per diventare Artist Manager, organizzatore di festival musicali o esperto di marketing nel settore discografico.</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTTONI DI NAVIGAZIONE -->
+    <div class="bottom-nav">
+        <a href="../rapido.html" class="btn-bottom">&larr; Altri Indirizzi</a>
+        <a href="../contatti.html" class="help-link">Domande?</a>
+        <a href="../guidato.html" class="btn-bottom">Test Attitudinale</a>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo">UP<span>TOYOU</span></div>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Orientamento</h4>
+            <ul>
+                <li><a href="../test.html">Test di orientamento</a></li>
+                <li><a href="../guidato.html">Orientamento guidato</a></li>
+                <li><a href="../rapido.html">Orientamento rapido</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="../storia.html">La nostra storia</a></li>
+                <li><a href="../per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="../privacy.html">Privacy</a></li>
+                <li><a href="../termini.html">Termini di servizio</a></li>
+                <li><a href="../contatti.html">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contatti</h4>
+            <ul>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 UpToYou</p>
+    </div>
+</footer>
+
+</body>
+</html>

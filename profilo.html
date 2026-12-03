@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Il Mio Profilo - Up to You</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/vendor/fontawesome.min.css">
+    <link rel="stylesheet" href="css/style.css">
     <style>
         :root {
             --glass-bg: rgba(255, 255, 255, 0.03);
@@ -115,6 +116,10 @@
             .content-card { height: 400px; margin-bottom: 20px; }
         }
     </style>
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
 </head>
 <body>
     <header>
@@ -133,49 +138,47 @@
 <ul class="nav-links" id="nav-links-container">
             <li><a href="index.html">Home</a></li>
             <li class="dropdown">
-                <a href="#">Lezioni ▾</a>
-                <ul class="dropdown-menu">
-                    <li><a href="Lezioni/elementari.html">Elementari</a></li>
-                    <li><a href="Lezioni/medie.html">Medie</a></li>
-                    <li><a href="Lezioni/superiori.html">Superiori</a></li>
-                </ul>
-            </li>
-            <li class="dropdown">
                 <a href="#">Orientamento ▾</a>
                 <ul class="dropdown-menu">
                     <li><a href="guidato.html">Orientamento Guidato</a></li>
                     <li><a href="rapido.html">Orientamento Rapido</a></li>
                 </ul>
             </li>
-            <li><a href="contact.html">Contatti</a></li>
+            <li class="dropdown">
+                <a href="#">Per le scuole ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                    <li><a href="classe.html">Accesso classe</a></li>
+                </ul>
+            </li>
+            <li><a href="contatti.html">Contatti</a></li>
             <li id="auth-nav-item" class="nav-auth-container"></li>
         </ul>
     </nav>
 </header>
 
-<main class="profile-grid">
+<main class="profile-grid" id="main">
     <aside class="profile-sidebar">
-        <div class="avatar-circle"><i class="fa-solid fa-user-graduate"></i></div>
-        <h2 id="prof-name">Caricamento...</h2>
-        <p id="prof-email" style="color: var(--text-dim); font-size: 0.9rem;">---</p>
-        <div><span class="badge-school" id="prof-school-badge">---</span></div>
+        <div class="avatar-circle" aria-hidden="true"><i class="fa-solid fa-user-graduate"></i></div>
+        <h1 id="prof-name" style="font-size:1.5rem">Caricamento…</h1>
+        <p id="prof-email" style="color: var(--text-dim); font-size: 0.9rem; word-break: break-all;">—</p>
+        <div><span class="badge-school" id="prof-school-badge">—</span></div>
         <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 30px 0;">
-        <a href="settings.html" class="edit-link">Gestisci Profilo</a>
-        <button onclick="logout()" style="margin-top: 20px; background: none; border: none; color: #ff5555; cursor: pointer; font-size: 0.85rem;">Esci</button>
+        <a href="impostazioni.html" class="edit-link">Gestisci profilo e privacy</a>
+        <button type="button" id="logout-btn" style="margin-top: 20px; background: none; border: none; color: #ff5555; cursor: pointer; font-size: 0.85rem; font-family: inherit;">Esci</button>
     </aside>
 
     <div class="profile-main">
-        <section class="content-card">
-            <h3><i class="fa-solid fa-bookmark"></i> Percorsi Salvati</h3>
-            <div class="scroll-area" id="favorites-list">
-                <p class="empty-msg">Nessun percorso salvato.</p>
+        <section class="content-card" aria-labelledby="test-title">
+            <h2 id="test-title" style="font-size:1.2rem"><i class="fa-solid fa-compass" aria-hidden="true"></i> Il tuo risultato del test</h2>
+            <div class="scroll-area" id="test-result">
+                <p class="empty-msg">Non hai ancora salvato un risultato. <a href="test.html" style="color:var(--accent)">Fai il test</a></p>
             </div>
         </section>
 
-        <section class="content-card">
-            <h3><i class="fa-solid fa-message"></i> I tuoi Commenti</h3>
-            <div class="scroll-area" id="comments-list">
-                </div>
+        <section class="content-card" aria-labelledby="rev-title">
+            <h2 id="rev-title" style="font-size:1.2rem"><i class="fa-solid fa-message" aria-hidden="true"></i> Le tue recensioni</h2>
+            <div class="scroll-area" id="comments-list"><p class="empty-msg">Caricamento…</p></div>
         </section>
     </div>
 </main>
@@ -184,94 +187,94 @@
     <div class="footer-grid">
         <div class="footer-col">
             <div class="logo">UP<span>TOYOU</span></div>
-            <p>Orientamento scolastico e professionale per le nuove generazioni.</p>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
         </div>
         <div class="footer-col">
-            <h4>Link Utili</h4>
+            <h4>Orientamento</h4>
             <ul>
-                <li><a href="guidato.html">Orientamento Guidato</a></li>
-                <li><a href="rapido.html">Orientamento Rapido</a></li>
+                <li><a href="test.html">Test di orientamento</a></li>
+                <li><a href="guidato.html">Orientamento guidato</a></li>
+                <li><a href="rapido.html">Orientamento rapido</a></li>
             </ul>
         </div>
         <div class="footer-col">
-            <h4>Supporto</h4>
+            <h4>Informazioni</h4>
             <ul>
-                <li>Privacy Policy</li>
-                <li>Termini di Servizio</li>
-                <li><a href="contact.html">Contattaci</a></li>
+                <li><a href="storia.html">La nostra storia</a></li>
+                <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="termini.html">Termini di servizio</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
             </ul>
         </div>
         <div class="footer-col">
             <h4>Contatti</h4>
             <ul>
-                <li>Email: info.uptoyou.team@gmail.com</li>
-                <li>Toscana, Italia</li>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
             </ul>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>&copy; 2026 Up to You. Tutti i diritti riservati.</p>
-        <p>Designed with Excellence</p>
+        <p>&copy; 2026 UpToYou</p>
     </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js"></script>
 <script>
-    const SB_URL = 'https://ccvaevbvnqkfgoarutwx.supabase.co';
-    const SB_KEY = 'sb_publishable_uXuSLaEAjNJwWJVJ3ywSDw_SB6YbMMo';
-    const supabaseClient = supabase.createClient(SB_URL, SB_KEY);
+(function () {
+    const STATUS = { pending: ['In verifica', 'badge--muted'], approved: ['Pubblicata', 'badge--success'], rejected: ['Non pubblicata', 'badge--muted'], hidden: ['In revisione dopo segnalazioni', 'badge--muted'] };
+    const RELATION = { studente: 'Studente', ex_studente: 'Ex studente', genitore: 'Genitore' };
 
-    window.onload = async () => {
+    async function start() {
         const { data: { session } } = await supabaseClient.auth.getSession();
-        if(!session) { window.location.href = "login.html"; return; }
-
+        if (!session) { location.href = 'login.html?next=' + encodeURIComponent('profilo.html'); return; }
         const u = session.user;
-        document.getElementById('prof-name').innerText = u.user_metadata.full_name || "Studente";
-        document.getElementById('prof-email').innerText = u.email;
-        document.getElementById('prof-school-badge').innerText = u.user_metadata.school_path || "Non specificata";
-        
-        caricaMieiCommenti(u.id);
-    };
-
-    async function caricaMieiCommenti(Id) {
-        const container = document.getElementById('comments-list');
-
-        const { data, error } = await supabaseClient
-            .from('recensioni')
-            .select('*')
-            .eq('id', Id)
-            .order('created_at', { ascending: false });
-
-        if (error || !data || data.length === 0) {
-            container.innerHTML = '<p class="empty-msg">Non hai ancora scritto commenti.</p>';
-            return;
-        }
-
-        container.innerHTML = data.map(r => `
-            <div class="comment-box">
-                <div style="color:var(--accent-blue); font-size: 0.7rem; margin-bottom: 5px;">
-                    ${'★'.repeat(r.stelle)}
-                </div>
-                <p class="comment-text" id="text-${r.id}">${r.testo}</p>
-                <button class="show-more-btn" onclick="toggleComment('text-${r.id}', this)">Mostra più</button>
-                <span style="font-size:0.7rem; color:#444; display:block; margin-top:8px;">
-                    Postato il ${new Date(r.created_at).toLocaleDateString()}
-                </span>
-            </div>
-        `).join('');
+        const { data: p } = await supabaseClient.from('profiles').select('display_name, percorso_studi, top_3_schools, test_description').eq('id', u.id).maybeSingle();
+        const meta = u.user_metadata || {};
+        document.getElementById('prof-name').textContent = (p && p.display_name) || meta.display_name || 'Il tuo profilo';
+        document.getElementById('prof-email').textContent = u.email;
+        document.getElementById('prof-school-badge').textContent = (p && p.percorso_studi) || meta.percorso_studi || 'Scuola non indicata';
+        renderTest(p);
+        loadReviews(u.id);
+        document.getElementById('logout-btn').addEventListener('click', window.handleLogout);
     }
 
-    function toggleComment(id, btn) {
-        const p = document.getElementById(id);
-        p.classList.toggle('expanded');
-        btn.innerText = p.classList.contains('expanded') ? "Mostra meno" : "Mostra più";
+    function renderTest(p) {
+        if (!p || !p.top_3_schools || !p.top_3_schools.length) return;
+        const box = document.getElementById('test-result');
+        box.innerHTML = '<ol class="test-list">' + p.top_3_schools.map((s, i) => '<li><strong>' + UTY.esc(s) + '</strong>' + (i === 0 ? ' <span class="badge">Miglior match</span>' : '') + '</li>').join('') + '</ol>' +
+            (p.test_description ? '<p style="color:var(--text-dim);margin-top:10px">' + UTY.esc(p.test_description) + '</p>' : '') +
+            '<a class="edit-link" style="display:inline-block;margin-top:14px" href="test.html">Rifai il test o condividi il risultato</a>';
     }
 
-    async function logout() {
-        await supabaseClient.auth.signOut();
-        window.location.href = "login.html";
+    async function loadReviews(uid) {
+        const box = document.getElementById('comments-list');
+        const { data, error } = await supabaseClient.from('school_reviews')
+            .select('id, school_id, status, relation, pro, contro, created_at, moderation_note')
+            .eq('author_id', uid).order('created_at', { ascending: false });
+        if (error || !data || !data.length) { box.innerHTML = '<p class="empty-msg">Non hai ancora scritto recensioni.</p>'; return; }
+        const ids = [...new Set(data.map(r => r.school_id))];
+        const { data: schools } = await supabaseClient.from('schools').select('id, "DENOMINAZIONESCUOLA"').in('id', ids);
+        const names = {}; (schools || []).forEach(s => names[s.id] = s.DENOMINAZIONESCUOLA);
+        box.innerHTML = data.map(r => {
+            const st = STATUS[r.status] || ['', 'badge--muted'];
+            return '<div class="comment-box">' +
+                '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">' +
+                '<a href="scuola.html?id=' + encodeURIComponent(r.school_id) + '" style="color:#fff;font-weight:600;text-decoration:none">' + UTY.esc(names[r.school_id] || 'Scuola') + '</a>' +
+                '<span class="badge ' + st[1] + '">' + st[0] + '</span></div>' +
+                '<p class="comment-text">' + UTY.esc(r.pro) + '</p>' +
+                (r.status === 'rejected' && r.moderation_note ? '<p style="font-size:0.8rem;color:var(--text-dim)">Motivo: ' + UTY.esc(r.moderation_note) + '</p>' : '') +
+                '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font-size:0.75rem;color:#666">' + UTY.esc(RELATION[r.relation] || '') + ' · ' + UTY.esc(UTY.formatDate(r.created_at)) + '</span>' +
+                '<button type="button" class="show-more-btn" data-withdraw="' + UTY.esc(r.id) + '">Ritira</button></div></div>';
+        }).join('');
+        box.querySelectorAll('[data-withdraw]').forEach(b => b.addEventListener('click', async () => {
+            if (!confirm('Vuoi ritirare definitivamente questa recensione?')) return;
+            const { error } = await supabaseClient.from('school_reviews').delete().eq('id', b.dataset.withdraw);
+            if (error) UTY.toast('Operazione non riuscita.', 'error'); else { UTY.toast('Recensione ritirata.', 'success'); loadReviews(uid); }
+        }));
     }
+    document.addEventListener('DOMContentLoaded', start);
+})();
 </script>
 </body>
 </html>

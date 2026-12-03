@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Per le scuole · UpToYou</title>
+    <link rel="stylesheet" href="css/fonts.css">
+    <meta name="description" content="UpToYou per le scuole: profilo verificato gratuito, diritto di risposta alle recensioni e orientamento in classe per le scuole medie."
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Per le scuole · UpToYou">
+    <meta property="og:description" content="UpToYou per le scuole: profilo verificato gratuito, diritto di risposta alle recensioni e orientamento in classe per le scuole medie.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/per-le-scuole.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">>
+    <link rel="icon" type="image/png" href="img/icon-192.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/per-le-scuole.js" defer></script>
+    <style>
+        .ps-page { max-width: 980px; }
+        .ps-lead { font-size: 1.1rem; color: #d6d6d6; max-width: 680px; margin-bottom: 26px; }
+        .ps-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+        .ps-cta a.btn { color: #fff; text-decoration: none; }
+        .ps-cta a.btn-primary-grad { color: #000; }
+        .ps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 8px; }
+        .ps-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 22px; }
+        .ps-card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .ps-card p { color: #bdbdbd; font-size: 0.93rem; margin: 0; }
+        .ps-card .ico { font-size: 1.5rem; display: block; margin-bottom: 10px; }
+        .ps-steps { counter-reset: s; list-style: none; padding: 0 !important; display: grid; gap: 12px; }
+        .ps-steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 58px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; margin: 0 !important; }
+        .ps-steps li::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem; color: #000; background: linear-gradient(to right, var(--accent), var(--accent-sec)); }
+        .ps-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .ps-rules > div { border-radius: 16px; padding: 18px 20px; border: 1px solid rgba(255,255,255,0.08); }
+        .ps-rules .yes { background: rgba(74,222,128,0.05); border-color: rgba(74,222,128,0.25); }
+        .ps-rules .no { background: rgba(255,107,107,0.05); border-color: rgba(255,107,107,0.25); }
+        .ps-rules h3 { font-size: 1rem; margin-bottom: 8px; }
+        .ps-rules ul { margin: 0; }
+        .ps-faq details { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px 0; }
+        .ps-faq summary { cursor: pointer; font-weight: 600; color: #fff; list-style-position: outside; }
+        .ps-faq details p { margin: 10px 0 0; }
+        .ps-form { background: rgba(18,18,18,0.75); border: 1px solid rgba(255,255,255,0.07); border-radius: 22px; padding: 30px; margin-top: 16px; }
+        .ps-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+        .ps-form textarea.input { min-height: 110px; resize: vertical; }
+        .ps-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+        .ps-done { text-align: center; padding: 20px 0; }
+        .ps-done h3 { font-size: 1.3rem; margin-bottom: 8px; }
+        @media (max-width: 700px) { .ps-rules, .ps-form .row { grid-template-columns: 1fr; } .ps-form { padding: 22px 18px; } }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Vai al contenuto</a>
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">UP<span>TOYOU</span></a></div>
+        <button class="hamburger-toggle" id="mobile-menu-btn" aria-label="Apri menu"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="nav-links-container">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Orientamento ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="guidato.html">Orientamento guidato</a></li>
+                    <li><a href="rapido.html">Orientamento rapido</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Per le scuole ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                    <li><a href="classe.html">Accesso classe</a></li>
+                </ul>
+            </li>
+            <li><a href="contatti.html">Contatti</a></li>
+            <li id="auth-nav-item" class="nav-auth-container"></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main" class="legal-page ps-page">
+    <h1>UpToYou per le scuole</h1>
+    <p class="ps-lead">Studenti e famiglie usano UpToYou per capire quale indirizzo fa per loro e per leggere com'è davvero una scuola. Con il profilo verificato la vostra scuola presenta la propria offerta e risponde alle recensioni, sempre con regole uguali per tutti.</p>
+    <div class="ps-cta">
+        <a class="btn btn-primary-grad" href="#richiesta">Richiedi il profilo verificato</a>
+        <a class="btn" href="test.html">Prova il test di orientamento</a>
+    </div>
+
+    <h2>Cosa offriamo</h2>
+    <div class="ps-grid">
+        <div class="ps-card">
+            <span class="ico" aria-hidden="true">✅</span>
+            <h3>Profilo verificato <span class="badge badge--success">Gratuito</span></h3>
+            <p>Un badge sulla pagina della scuola che conferma che il referente lavora davvero lì. Potete pubblicare le foto ufficiali degli spazi.</p>
+        </div>
+        <div class="ps-card">
+            <span class="ico" aria-hidden="true">💬</span>
+            <h3>Diritto di risposta <span class="badge badge--success">Gratuito</span></h3>
+            <p>Una risposta pubblica sotto ogni recensione: per ringraziare, chiarire o spiegare cosa è cambiato.</p>
+        </div>
+        <div class="ps-card">
+            <span class="ico" aria-hidden="true">🛡️</span>
+            <h3>Recensioni guidate e moderate</h3>
+            <p>Chi recensisce dichiara il proprio ruolo e dà voti separati su didattica, strutture, organizzazione, clima e orientamento. Ogni recensione viene controllata prima della pubblicazione e non può nominare docenti o altre persone.</p>
+        </div>
+        <div class="ps-card">
+            <span class="ico" aria-hidden="true">🧭</span>
+            <h3>Orientamento in classe</h3>
+            <p>Per le scuole medie: un'ora in cui la classe fa il test di orientamento e ne discute i risultati. Il test è gratuito e si può fare senza registrarsi.</p>
+        </div>
+        <div class="ps-card">
+            <span class="ico" aria-hidden="true">👩‍🏫</span>
+            <h3>Accesso classe <span class="badge">Nuovo</span></h3>
+            <p>Il docente crea la classe e la apre durante l'attività; gli alunni entrano con un codice e il proprio numero, senza email né nomi. Pensato per le medie e per chi ha meno di 14 anni. <a href="classe.html">Vai all'accesso classe</a></p>
+        </div>
+    </div>
+
+    <h2>Come si ottiene il profilo verificato</h2>
+    <ol class="ps-steps">
+        <li><strong>Create un account</strong> su UpToYou con l'indirizzo email istituzionale della scuola o del referente. <a href="registrazione.html">Registrati</a></li>
+        <li><strong>Aprite la pagina della vostra scuola</strong> dalla ricerca e scegliete "Richiedi profilo verificato", indicando il ruolo (es. dirigente, referente orientamento).</li>
+        <li><strong>Controlliamo la richiesta</strong> scrivendo all'indirizzo istituzionale o al sito ufficiale della scuola. Di solito entro pochi giorni lavorativi.</li>
+        <li><strong>Il badge compare</strong> sulla pagina e potete rispondere alle recensioni e caricare le foto ufficiali.</li>
+    </ol>
+    <p>Non trovate la scuola o preferite scriverci prima? Usate il <a href="#richiesta">modulo qui sotto</a>.</p>
+
+    <h2>Regole chiare</h2>
+    <div class="ps-rules">
+        <div class="yes">
+            <h3>La scuola può</h3>
+            <ul>
+                <li>rispondere pubblicamente a ogni recensione;</li>
+                <li>segnalare una recensione che viola le regole (dati personali, offese, contenuti falsi);</li>
+                <li>pubblicare foto ufficiali e informazioni sull'offerta.</li>
+            </ul>
+        </div>
+        <div class="no">
+            <h3>La scuola non può</h3>
+            <ul>
+                <li>modificare, nascondere o cancellare recensioni;</li>
+                <li>sapere chi ha scritto una recensione;</li>
+                <li>moderare i contenuti che la riguardano.</li>
+            </ul>
+        </div>
+    </div>
+    <p>Queste regole sono applicate dal database, non solo promesse: valgono anche per chi accede in modo tecnico. Le segnalazioni vengono valutate da un moderatore e ogni decisione resta registrata. Dettagli nei <a href="termini.html">Termini di servizio</a>.</p>
+
+    <h2>Domande frequenti</h2>
+    <div class="ps-faq">
+        <details>
+            <summary>Quanto costa?</summary>
+            <p>Il profilo verificato, il diritto di risposta e il test di orientamento sono gratuiti.</p>
+        </details>
+        <details>
+            <summary>Una recensione negativa può essere rimossa?</summary>
+            <p>Solo se viola le regole, per esempio se contiene dati personali, nomina un docente, offende o descrive fatti falsi. Un'opinione negativa espressa correttamente resta pubblicata: in quel caso la risposta della scuola è lo strumento giusto.</p>
+        </details>
+        <details>
+            <summary>Gli studenti sotto i 14 anni possono usare il sito?</summary>
+            <p>Il test di orientamento si può fare senza account. L'account personale richiede almeno 14 anni. Per le classi delle medie c'è l'<a href="classe.html">accesso classe</a> gestito dal docente: gli alunni entrano con un codice e il proprio numero.</p>
+        </details>
+        <details>
+            <summary>Chi gestisce UpToYou?</summary>
+            <p>UpToYou è un progetto indipendente di Mawugno Ezechiele Langneble e Manuel D'Amico, con base a Certaldo (FI). <a href="storia.html">La nostra storia</a></p>
+        </details>
+    </div>
+
+    <h2 id="richiesta">Scriveteci</h2>
+    <p>Compilate il modulo: vi rispondiamo all'indirizzo indicato. In alternativa scrivete a <a href="mailto:info.uptoyou.team@gmail.com?subject=Scuola">info.uptoyou.team@gmail.com</a> con oggetto "Scuola".</p>
+
+    <form class="ps-form" id="school-form" novalidate>
+        <div class="row">
+            <div class="field">
+                <label for="sf-name">Nome della scuola</label>
+                <input class="input" id="sf-name" name="company_name" required minlength="3" maxlength="150" autocomplete="organization">
+                <span class="field-error">Inserisci il nome della scuola.</span>
+            </div>
+            <div class="field">
+                <label for="sf-city">Comune</label>
+                <input class="input" id="sf-city" name="address" required minlength="2" maxlength="200" autocomplete="address-level2">
+                <span class="field-error">Inserisci il comune.</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="field">
+                <label for="sf-type">Tipo di scuola</label>
+                <select class="select" id="sf-type" name="company_type" required>
+                    <option value="statale_superiore">Scuola superiore statale</option>
+                    <option value="paritaria_superiore">Scuola superiore paritaria</option>
+                    <option value="media">Scuola media</option>
+                    <option value="formazione_professionale">Formazione professionale / ITS</option>
+                    <option value="altro">Altro</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="sf-plan">Vi interessa</label>
+                <select class="select" id="sf-plan" name="plan_type" required>
+                    <option value="profilo_verificato">Profilo verificato</option>
+                    <option value="laboratorio">Orientamento in classe</option>
+                    <option value="account_classe">Prova dell'account classe</option>
+                    <option value="altro">Altro</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="field">
+                <label for="sf-contact">Nome e ruolo del referente</label>
+                <input class="input" id="sf-contact" name="contact_name" required minlength="2" maxlength="100" placeholder="es. Anna Bianchi, referente orientamento" autocomplete="name">
+                <span class="field-error">Inserisci nome e ruolo.</span>
+            </div>
+            <div class="field">
+                <label for="sf-email">Email istituzionale</label>
+                <input class="input" type="email" id="sf-email" name="contact_email" required maxlength="200" autocomplete="email">
+                <span class="field-error">Inserisci un'email valida.</span>
+            </div>
+        </div>
+        <div class="field">
+            <label for="sf-notes">Messaggio <span class="optional">(facoltativo)</span></label>
+            <textarea class="input" id="sf-notes" name="additional_notes" maxlength="1500"></textarea>
+        </div>
+        <div class="ps-hp" aria-hidden="true"><label>Sito web <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check" id="sf-consent-wrap"><input type="checkbox" id="sf-consent" required> <span>Ho letto l'<a href="privacy.html">informativa privacy</a>. Usiamo questi dati solo per rispondere alla richiesta.</span></label>
+        <button type="submit" class="auth-submit" id="sf-submit"><span class="spinner" aria-hidden="true"></span><span>Invia la richiesta</span></button>
+    </form>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo">UP<span>TOYOU</span></div>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Orientamento</h4>
+            <ul>
+                <li><a href="test.html">Test di orientamento</a></li>
+                <li><a href="guidato.html">Orientamento guidato</a></li>
+                <li><a href="rapido.html">Orientamento rapido</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="storia.html">La nostra storia</a></li>
+                <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="termini.html">Termini di servizio</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contatti</h4>
+            <ul>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 UpToYou</p>
+    </div>
+</footer>
+</body>
+</html>
