@@ -356,20 +356,56 @@
 
   function practiceLabel(p) { return p < 0.3 ? 'più teoria che laboratorio' : p < 0.65 ? 'equilibrio tra teoria e laboratorio' : 'molte ore di laboratorio'; }
 
+  // Filtro "Solo Valdelsa": mostra solo gli indirizzi che si studiano in zona (dati in scuole-zona.js).
+  // Si può preimpostare con ?zona=valdelsa (es. nei link per le scuole della zona).
+  var zonaMode = (function () {
+    try {
+      var q = new URLSearchParams(location.search).get('zona');
+      if (q === 'valdelsa' || q === 'tutte') return q;
+      return localStorage.getItem('uty_zona') === 'valdelsa' ? 'valdelsa' : 'tutte';
+    } catch (e) { return 'tutte'; }
+  })();
+  var lastResult = null;
+
   function showResults() {
     var up = userProfile(state.answers);
     var prof = up.p;
     var ranking = scoreSchools(prof, bonusesFrom(state.answers));
-    var top3 = ranking.slice(0, 3);
-    var margin = top3[0].score - top3[1].score;
     var flat = (function () { var v = Object.keys(DIMS).map(function (k) { return prof[k]; }); return Math.max.apply(null, v) - Math.min.apply(null, v) < 0.35; })();
+    lastResult = { up: up, prof: prof, ranking: ranking, flat: flat, first: true };
 
     $('quiz-ui').hidden = true; $('result').hidden = false;
     $('progress-fill').style.width = '100%';
+    renderResults();
+  }
+
+  function dove(slug) {
+    var Z = window.UTYZona; if (!Z) return '';
+    return Z.scuoleCon(slug).map(function (sc) { return sc.comune + ' (' + sc.nome + ')'; }).join(' · ');
+  }
+
+  function renderResults() {
+    var R = lastResult, up = R.up, prof = R.prof, ranking = R.ranking, flat = R.flat;
+    var Z = window.UTYZona;
+    var valdelsa = zonaMode === 'valdelsa' && !!Z;
+    var pool = valdelsa ? ranking.filter(function (r) { return Z.scuoleCon(SCHOOLS[r.key].f).length > 0; }) : ranking;
+    var top3 = pool.slice(0, 3);
+    var margin = top3[0].score - top3[1].score;
 
     var esc = window.UTY ? UTY.esc : function (s) { return String(s); };
     var list = $('results-list');
     var html = '';
+
+    if (Z) {
+      html += '<div class="zona-switch" role="group" aria-label="Quali indirizzi mostrare">' +
+        '<button type="button" data-zona="tutte" aria-pressed="' + (!valdelsa) + '">Tutti gli indirizzi</button>' +
+        '<button type="button" data-zona="valdelsa" aria-pressed="' + valdelsa + '">Solo Valdelsa</button></div>';
+      if (valdelsa) {
+        html += '<p class="zona-note">Vedi solo gli indirizzi che puoi frequentare tra Empolese Valdelsa e Valdelsa senese.';
+        if (ranking[0].key !== top3[0].key) html += ' In assoluto il più vicino a te sarebbe <b>' + esc(SCHOOLS[ranking[0].key].n) + '</b>, che in zona non c\'è.';
+        html += '</p>';
+      }
+    }
 
     // affidabilità del risultato
     var note;
@@ -393,10 +429,11 @@
           '<p>' + esc(s.d) + '</p>' +
           (why.good.length ? '<p class="why"><b>Perché:</b> ti interessano ' + esc(why.good.join(' e ')) + '. Prevede ' + esc(practiceLabel(s.p)) + '.</p>' : '<p class="why"><b>Perché:</b> prevede ' + esc(practiceLabel(s.p)) + ', in linea con le tue risposte.</p>') +
           (why.weak.length ? '<p class="warn"><b>Da considerare:</b> richiede ' + esc(why.weak.join(', ')) + (why.weak.length > 1 ? ', aree che per ora ti interessano poco.' : ', un\'area che per ora ti interessa poco.') + '</p>' : '') +
+          (valdelsa ? '<p class="where"><b>Dove:</b> ' + esc(dove(s.f)) + '</p>' : '') +
           '<span class="more">Scopri l\'indirizzo →</span>' +
         '</article></a>';
     });
-    html += '<p class="result-zone">Dove si studiano in zona (Empolese Valdelsa e Valdelsa senese): ' +
+    if (!valdelsa) html += '<p class="result-zone">Dove si studiano in zona (Empolese Valdelsa e Valdelsa senese): ' +
       top3.map(function (r) { var s = SCHOOLS[r.key]; return '<a href="trova-scuola.html?indirizzo=' + encodeURIComponent(s.f) + '" target="_blank" rel="noopener">' + esc(s.n) + '</a>'; }).join(' · ') + '</p>';
 
     // profilo interessi
@@ -413,9 +450,24 @@
     var names = top3.map(function (r) { return SCHOOLS[r.key].n; });
     var description = 'Aree più forti: ' + dims.slice(0, 3).map(function (d) { return DIMS[d.k]; }).join(', ') + '.';
     if (window.UTYShare) UTYShare.mount($('share-slot'), names);
-    save(names, description);
     bindFeedback(names[0]);
-    $('result').querySelector('h2').focus();
+
+    list.querySelectorAll('button[data-zona]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = b.getAttribute('data-zona');
+        if (m === zonaMode) return;
+        zonaMode = m;
+        try { localStorage.setItem('uty_zona', m); } catch (e) { /* niente */ }
+        renderResults();
+        var nb = list.querySelector('button[data-zona="' + m + '"]'); if (nb) nb.focus();
+      });
+    });
+
+    if (R.first) {
+      R.first = false;
+      save(names, description);
+      $('result').querySelector('h2').focus();
+    }
   }
 
   // Valutazione anonima del risultato: solo indirizzo suggerito + sì/no
