@@ -396,6 +396,8 @@
           '<span class="more">Scopri l\'indirizzo →</span>' +
         '</article></a>';
     });
+    html += '<p class="result-zone">Dove si studiano in zona (Empolese Valdelsa e Valdelsa senese): ' +
+      top3.map(function (r) { var s = SCHOOLS[r.key]; return '<a href="trova-scuola.html?indirizzo=' + encodeURIComponent(s.f) + '" target="_blank" rel="noopener">' + esc(s.n) + '</a>'; }).join(' · ') + '</p>';
 
     // profilo interessi
     var dims = Object.keys(DIMS).map(function (k) { return { k: k, v: prof[k] }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 5);

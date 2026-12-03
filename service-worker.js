@@ -9,10 +9,10 @@
  * Ad ogni rilascio incrementa VERSION: il browser rileva il file cambiato,
  * installa il nuovo worker e la pagina mostra "Aggiorna".
  */
-const VERSION = '2026-11-21.7';
+const VERSION = '2026-12-03.1';
 const CACHE = `uptoyou-${VERSION}`;
 const PRECACHE = [
-  './', './index.html', './test.html', './offline.html', './per-le-scuole.html', './js/per-le-scuole.js', './classe.html', './js/classe.js',
+  './', './index.html', './test.html', './offline.html', './per-le-scuole.html', './js/per-le-scuole.js', './classe.html', './js/classe.js', './trova-scuola.html', './js/trova-scuola.js',
   './css/fonts.css', './css/style.css', './css/auth.css',
   './fonts/poppins-latin-400-normal.woff2', './fonts/poppins-latin-600-normal.woff2', './fonts/poppins-latin-800-normal.woff2',
   './js/vendor/supabase-2.119.1.min.js', './js/supabase-client.js', './js/utils.js', './js/app.js', './js/share-card.js', './js/test-orientamento.js',

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scuole in zona: dove si studia ogni indirizzo · UpToYou</title>
+    <meta name="description" content="Scegli il comune e l'indirizzo di studio: scopri se c'è e in quale istituto superiore, tra Empolese Valdelsa e Valdelsa senese.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UpToYou">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Scuole in zona · UpToYou">
+    <meta property="og:description" content="Scegli il comune e l'indirizzo: scopri se c'è e in quale istituto superiore.">
+    <meta property="og:url" content="https://shxlkinho.github.io/UPTOYOU/trova-scuola.html">
+    <meta property="og:image" content="https://shxlkinho.github.io/UPTOYOU/img/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="img/icon-192.png">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/vendor/supabase-2.119.1.min.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/trova-scuola.js" defer></script>
+    <style>
+        .ts-page { max-width: 900px; }
+        .ts-form { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; background: rgba(18,18,18,0.75); border: 1px solid rgba(255,255,255,0.07); border-radius: 22px; padding: 24px; margin: 10px 0 24px; }
+        .ts-form label span { display: block; font-size: .85rem; color: var(--text-dim); margin-bottom: 6px; font-weight: 600; }
+        .ts-answer { font-size: 1.15rem; padding: 16px 20px; border-radius: 16px; margin-bottom: 16px; border: 1px solid; }
+        .ts-yes { background: rgba(46, 204, 113, 0.08); border-color: rgba(46, 204, 113, 0.35); }
+        .ts-yes strong { color: #2ecc71; }
+        .ts-no { background: rgba(255, 140, 50, 0.08); border-color: rgba(255, 140, 50, 0.35); }
+        .ts-no strong { color: #ff9a3c; }
+        .ts-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 18px 20px; margin-bottom: 12px; }
+        .ts-card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .ts-card h3 { margin: 0 8px 0 0 !important; font-size: 1.08rem; }
+        .ts-tag { font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(79,172,254,0.12); color: var(--accent); }
+        .ts-tag--par { background: rgba(255,255,255,0.08); color: var(--text-dim); }
+        .ts-meta, .ts-also { color: var(--text-dim); font-size: .9rem; margin: 6px 0 0; }
+        .ts-meta a { color: inherit; }
+        .ts-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: .92rem; font-weight: 600; }
+        .ts-links a, .ts-scheda a { color: var(--accent); text-decoration: none; }
+        .ts-sub { font-weight: 600; margin: 4px 0 10px; }
+        .ts-hint { color: var(--text-dim); }
+        .ts-scheda { margin-top: 18px; font-weight: 600; }
+        .ts-fonte { color: var(--text-dim); font-size: .85rem; margin-top: 30px; }
+        @media (max-width: 700px) { .ts-form { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Vai al contenuto</a>
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">UP<span>TOYOU</span></a></div>
+        <button class="hamburger-toggle" id="mobile-menu-btn" aria-label="Apri menu"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="nav-links-container">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Orientamento ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="guidato.html">Orientamento guidato</a></li>
+                    <li><a href="rapido.html">Orientamento rapido</a></li>
+                    <li><a href="trova-scuola.html">Scuole in zona</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Per le scuole ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                    <li><a href="classe.html">Accesso classe</a></li>
+                </ul>
+            </li>
+            <li><a href="contatti.html">Contatti</a></li>
+            <li id="auth-nav-item" class="nav-auth-container"></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main" class="legal-page ts-page">
+    <h1>Scuole in zona</h1>
+    <p class="updated">Scegli il comune e l'indirizzo che ti interessa: ti diciamo se c'è e in quale scuola. Copre l'Empolese Valdelsa e la Valdelsa senese.</p>
+
+    <form class="ts-form" onsubmit="return false">
+        <label><span>Comune</span><select id="ts-comune" class="select"></select></label>
+        <label><span>Indirizzo</span><select id="ts-indirizzo" class="select"></select></label>
+    </form>
+
+    <div id="ts-out" aria-live="polite"><p class="ts-hint">Caricamento…</p></div>
+
+    <p class="ts-fonte">Abiti a Certaldo, Gambassi Terme, Montaione, San Gimignano o in un altro comune senza scuole superiori? Scegli "Tutta la zona" per vedere tutte le possibilità.<br>
+    Dati aggiornati a dicembre 2026 (offerta formativa 2026/27). Prima di iscriverti controlla sempre sul sito della scuola. Hai trovato un errore? <a href="contatti.html">Scrivici</a>.</p>
+</main>
+
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo">UP<span>TOYOU</span></div>
+            <p>Un progetto indipendente per aiutare studenti e famiglie a scegliere la scuola superiore.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Orientamento</h4>
+            <ul>
+                <li><a href="test.html">Test di orientamento</a></li>
+                <li><a href="classe.html">Accesso classe</a></li>
+                <li><a href="guidato.html">Orientamento guidato</a></li>
+                <li><a href="rapido.html">Orientamento rapido</a></li>
+                <li><a href="trova-scuola.html">Scuole in zona</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Informazioni</h4>
+            <ul>
+                <li><a href="storia.html">La nostra storia</a></li>
+                <li><a href="per-le-scuole.html">Per le scuole</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="termini.html">Termini di servizio</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contatti</h4>
+            <ul>
+                <li><a href="mailto:info.uptoyou.team@gmail.com">info.uptoyou.team@gmail.com</a></li>
+                <li>Certaldo (FI), Italia</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 UpToYou</p>
+    </div>
+</footer>
+</body>
+</html>
